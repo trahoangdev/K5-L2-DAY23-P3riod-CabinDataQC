@@ -57,7 +57,10 @@ def soat(issues, report, root, toi_thieu=20):
     root = Path(root).resolve()
     for index, issue in enumerate(issues, 2):
         label = f"dòng {index} ({issue['ma_issue']})"
-        missing = [key for key in COT_ISSUE[:-1] if not issue[key]]
+        # Cờ DMS cấp clip được để trống vị trí. _khop vẫn bắt buộc nó
+        # khớp cờ cấp clip trong report, không ghép với cờ có đoạn frame.
+        missing = [key for key in COT_ISSUE[:-1] if not issue[key]
+                   and not (key == "vi_tri" and issue["phan"] == "dms")]
         if missing:
             errors.append(f"{label}: trống {', '.join(missing)}")
         if issue["ma_issue"] in ids:

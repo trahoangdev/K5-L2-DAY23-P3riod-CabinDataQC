@@ -58,6 +58,30 @@ class IssueListTest(unittest.TestCase):
         another_frame = {**issue, "ma_issue": "LONG-002", "vi_tri": "50"}
         self.assertTrue(any("trùng cờ" in e for e in soat([issue, another_frame], report, ".", toi_thieu=1)))
 
+    def test_accepts_empty_position_for_clip_level_dms_warning(self):
+        issue = {**self.issue, "phan": "dms", "doi_tuong": "clip", "vi_tri": "",
+                 "quy_tac_script": "lech_kich_ban"}
+        report = [dict(phan="dms", doi_tuong="clip", vi_tri="", quy_tac="lech_kich_ban", muc="tb")]
+        self.assertEqual(soat([issue], report, ".", toi_thieu=1), [])
+        duplicate = {**issue, "ma_issue": "LONG-002"}
+        self.assertTrue(any("trùng cờ" in error for error in soat(
+            [issue, duplicate], report, ".", toi_thieu=1)))
+
+    def test_empty_position_does_not_bypass_location_requirements(self):
+        for domain in ("oms", "hoso"):
+            with self.subTest(domain=domain):
+                issue = {**self.issue, "phan": domain, "vi_tri": ""}
+                report = [dict(phan=domain, doi_tuong="1", vi_tri="", quy_tac="trung_ghe", muc="tb")]
+                self.assertTrue(any("trống vi_tri" in error for error in soat(
+                    [issue], report, ".", toi_thieu=1)))
+        for position, target in (("", "30-60"), ("45", "")):
+            with self.subTest(position=position, target=target):
+                issue = {**self.issue, "phan": "dms", "doi_tuong": "clip", "vi_tri": position,
+                         "quy_tac_script": "ear_vs_nhan"}
+                report = [dict(phan="dms", doi_tuong="clip", vi_tri=target, quy_tac="ear_vs_nhan", muc="cao")]
+                self.assertTrue(any("không khớp cờ" in error for error in soat(
+                    [issue], report, ".", toi_thieu=1)))
+
 
 if __name__ == "__main__":
     unittest.main()

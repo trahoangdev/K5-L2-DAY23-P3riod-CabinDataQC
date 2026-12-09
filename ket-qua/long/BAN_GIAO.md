@@ -6,7 +6,7 @@ MSSV **2A202604066** · P3riod · K5-L2. Nguồn phân công: [Google Sheets](ht
 
 Đã tích hợp ba nhánh Chung/Anh/Trà vào **codex/long-dms-bai3**, giữ phần TODO-5/vị trí Bài 3 của Long. Xung đột được giải quyết bằng cách giữ cả hai import và các nguồn issue, không ghi đè đóng góp. Đây là bản tích hợp trên nhánh Long, chưa tự đánh dấu T18 đóng băng hoặc chốt quyết định lô thay Trà/Chung.
 
-- **47/47 test đạt**. CAB-L01: phần bắt buộc precision/recall **100% (26/26)**, 40/40 điểm script thử. Phần điểm cộng: precision 50%, recall 100% (5/5), cần đọc log để phân biệt ứng viên với lỗi thật. Không suy ra chỉ số CAB-B01 từ đáp án luyện.
+- **52/52 test đạt**, gồm 3 test đứt frame của Anh và 2 test hồi quy validator mới. CAB-L01: phần bắt buộc precision/recall **100% (26/26)**, 40/40 điểm script thử. Phần điểm cộng: precision 50%, recall 100% (5/5), cần đọc log để phân biệt ứng viên với lỗi thật. Không suy ra chỉ số CAB-B01 từ đáp án luyện.
 - `ket-qua/report_CAB-B01.csv`: **71 cờ**, gồm hồ sơ 29, DMS 22, OMS 20; mức cao tương ứng 26/15/10.
 - `ket-qua/issue_list.csv`: **51 dòng** có quyết định từ người phụ trách, **49 loi_that + 2 hop_le**. Đúng 11 cột, khớp report, không trùng cờ, không thiếu ảnh, đủ **10/10 OMS cao**.
 - Bảy cờ Bài 3 của Long vẫn ở `issue_bai3_cho_kiem.csv`; chưa có xác nhận bằng mắt nên không đưa vào số dòng đã xác nhận.
@@ -48,7 +48,11 @@ Hai đoạn thay thế được đề xuất tại `t23/de_xuat_doan_DMS_khong_c
 | T23 | Gộp 51 dòng và soát đạt; đủ 100% OMS cao; chưa xem là đóng băng toàn bộ hồ sơ trước khi nhóm chốt các phần còn lại |
 | T26 | Báo cáo cá nhân và Ô 5 local có sẵn; người dùng tự xác nhận, tự chấm và nộp LMS |
 
-Kiểm chạy phần Anh: TODO-3/4 và bộ 5 sai/5 đúng trong prompt đều có test đạt, bắt các ca luyện yêu cầu; I-030/I-031 phân biệt sửa điểm do lóa kính với sửa nhãn eye. Các quy tắc dùng runs theo chỉ số hàng chưa tách gián đoạn số frame, cần lưu ý nếu sau này dữ liệu bị thiếu frame; CAB-L01/B01 hiện có đủ frame liên tục. Chưa xác nhận trình bày phút 55–60 hoặc nghiệm thu quy tắc ngoài dữ liệu hiện tại thay người kiểm chéo.
+Kiểm chạy phần Anh: đã đồng bộ commit **a672c7c**, dùng `doan_lien_tiep` tách theo số frame tăng đúng 1 cho TODO-3/4 và MAR, không nối qua frame bị thiếu. Ba test đứt frame và bộ 5 sai/5 đúng trong prompt đều đạt; I-030/I-031 phân biệt sửa điểm do lóa kính với sửa nhãn eye. Chưa xác nhận trình bày phút 55–60 hoặc nghiệm thu quy tắc ngoài dữ liệu hiện tại thay người kiểm chéo.
+
+Validator đã cho phép `vi_tri` trống ở DMS cấp clip. Cờ này vẫn phải khớp report có vị trí trống, không được ghép với cờ có đoạn frame; vị trí OMS/hồ sơ vẫn bắt buộc. Hai test hồi quy xác nhận cả trường hợp chấp nhận và các trường hợp cần từ chối, gồm phát hiện cờ cấp clip trùng.
+
+Đã tái tạo lại CAB-B01 (71 dòng) và CAB-L01 (46 dòng): khớp từng byte với report đang lưu, không thừa/thiếu dòng. Kết quả ở `t23/doi_chieu_tai_tao.json`. 51 issue và đủ 10/10 OMS cao vẫn soát đạt; không sửa dữ liệu hoặc thêm quyết định kiểm tay.
 
 ## Tái tạo và chuyển giao
 
@@ -63,4 +67,4 @@ Lệnh gộp từ chối nguồn còn chờ kiểm, cờ không khớp, trùng c
 
 `src/ban_giao_long.py` xuất lại bằng chứng Bài 3 và report hiện tại; baseline đọc snapshot phát hành đã lưu, không tính lại từ các hàm hồ sơ đã được Trà thay đổi. Bảng mẫu cũ `mau_ngoai_co.csv` chỉ là lịch sử, dùng bảng `t23/` cho lần bàn giao này.
 
-Nội dung để Long chuyển Chung: **t23/gui_Chung.md**. Chưa tự gửi tin, chưa điền Ô 4 hoặc quyết định lô, chưa cập nhật Google Sheets hoặc nộp LMS. Giữ nguyên dữ liệu `lo/`, `luyen/` và Ô 5 chỉ ở `local/`.
+Chưa tự gửi tin, chưa điền Ô 4 hoặc quyết định lô, chưa cập nhật Google Sheets hoặc nộp LMS. Giữ nguyên dữ liệu `lo/`, `luyen/` và Ô 5 chỉ ở `local/`.

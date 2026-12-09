@@ -1,15 +1,15 @@
 {
   "source_refs": {
     "origin/feat/tra-hoso": "f9a60c46ebbfff9a21edc00a53b6b0de755217b3",
-    "origin/feat/anh-dms-events": "547838204a8eca3f06561af5deccd20f034ba32e",
-    "origin/feat/chung-oms": "8c9624647049354d79f64029340e96009e387e5f"
+    "origin/feat/anh-dms-events": "a672c7cc5f3f069de166ab3759d9a5d0fe58565a",
+    "origin/feat/chung-oms": "b3d7581800b48e56a56c5108210830ca394f99a0"
   },
   "sha256": {
-    "src/kiem_cabin.py": "484ff05df4375511c792051572848074fd7a5c1267ee51568c9a64114e63ca3a",
+    "src/kiem_cabin.py": "a1856cc4de00a76e979764947d02ecb35ba4db61a0e3e9f82e6d518883d5dc3c",
     "src/qc_bai3.py": "de98196900b754eec6336aca1199af5c048c0134dcb10b7a08b462f724f8eaff",
     "src/hoso_qc.py": "2fc396ed3fa7fdf611852ec57788cc03f5e446169e53eecc13eba0428f93b7e7",
     "src/gop_issue.py": "38bf40af8fe16618157d36baa12a6dfc2631eb334b016a18deb87bdd272ecba1",
-    "src/soat_issue.py": "3c46d3d49566bceeda7198eadd5ce7021f1402524823c5c68133137091165b4b",
+    "src/soat_issue.py": "9969979ea3fb14a37aa398b4e631591ce62a2faf934c711cad1052d43465b7ad",
     "ket-qua/report_CAB-B01.csv": "4a4275d676eae8ef95db0c422890a1bbf8c6d69359170f02646463d38a9cebc7",
     "ket-qua/issue_list.csv": "8568f43075d09021ca1dcc3747095416b55dc96f8f3eb723582eb695c9586f4d",
     "ket-qua/chung/issue_oms_chung_original.csv": "a3ffeb23d0ae529347c37b5c57e25017ff56d06257439d34d473228b69284c91",
@@ -78,5 +78,22 @@
     "I-OMS-12",
     "I-OMS-13",
     "I-OMS-14"
-  ]
+  ],
+  "test_count": 52,
+  "anh_frame_gap_fix": "a672c7c",
+  "regenerated_report_comparison": {
+    "CAB-B01": {
+      "rows": 71,
+      "extra": 0,
+      "missing": 0,
+      "byte_identical": true
+    },
+    "CAB-L01": {
+      "rows": 46,
+      "extra": 0,
+      "missing": 0,
+      "byte_identical": true
+    }
+  },
+  "validator_clip_position_regression": "passed: blank DMS position matches only clip-level report flags; OMS/hoso and frame-level mismatches remain rejected"
 }

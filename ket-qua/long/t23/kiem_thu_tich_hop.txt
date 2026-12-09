@@ -27,6 +27,9 @@ test_oms_bonus_rules_and_valid_controls (test_oms_qc.OMSRulesTest.test_oms_bonus
 test_todo6_missing_diagonal_hand_cover_and_overlap (test_oms_qc.OMSRulesTest.test_todo6_missing_diagonal_hand_cover_and_overlap) ... ok
 test_todo6_split_polygon_around_wrist_is_valid (test_oms_qc.OMSRulesTest.test_todo6_split_polygon_around_wrist_is_valid) ... ok
 test_todo7_pose_checks_and_crossed_wrists_valid (test_oms_qc.OMSRulesTest.test_todo7_pose_checks_and_crossed_wrists_valid) ... ok
+test_missing_frame_gap_splits_mar (test_qc.DmsEventsAndMetricsTest.test_missing_frame_gap_splits_mar) ... ok
+test_missing_frame_gap_splits_todo3_events (test_qc.DmsEventsAndMetricsTest.test_missing_frame_gap_splits_todo3_events) ... ok
+test_missing_frame_gap_splits_todo4_ear (test_qc.DmsEventsAndMetricsTest.test_missing_frame_gap_splits_todo4_ear) ... ok
 test_prompt_ai_5_error_and_5_valid_ear_cases (test_qc.DmsEventsAndMetricsTest.test_prompt_ai_5_error_and_5_valid_ear_cases) ... ok
 test_todo3_gia_tri_khong_hop_le_and_chong_lan (test_qc.DmsEventsAndMetricsTest.test_todo3_gia_tri_khong_hop_le_and_chong_lan) ... ok
 test_todo4_ear_per_clip_baseline_ignores_glasses_and_catches_closed (test_qc.DmsEventsAndMetricsTest.test_todo4_ear_per_clip_baseline_ignores_glasses_and_catches_closed) ... ok
@@ -39,14 +42,16 @@ test_report_comparison_ignores_order_and_preserves_counts_and_evidence (test_qc.
 test_thresholds_are_closed_at_lower_bound (test_qc.GradingTest.test_thresholds_are_closed_at_lower_bound) ... ok
 test_ffmpeg_no_output_is_an_error (test_qc.StudentToolsTest.test_ffmpeg_no_output_is_an_error) ... ok
 test_missing_age_can_be_reported_alongside_duplicate_seat (test_qc.StudentToolsTest.test_missing_age_can_be_reported_alongside_duplicate_seat) ... ok
+test_accepts_empty_position_for_clip_level_dms_warning (test_soat_issue.IssueListTest.test_accepts_empty_position_for_clip_level_dms_warning) ... ok
 test_accepts_representative_dms_frame_inside_report_range (test_soat_issue.IssueListTest.test_accepts_representative_dms_frame_inside_report_range) ... ok
 test_accepts_valid_review_and_annotation_order (test_soat_issue.IssueListTest.test_accepts_valid_review_and_annotation_order) ... ok
 test_checks_image_path_and_blocks_evidence_outside_repo (test_soat_issue.IssueListTest.test_checks_image_path_and_blocks_evidence_outside_repo) ... ok
+test_empty_position_does_not_bypass_location_requirements (test_soat_issue.IssueListTest.test_empty_position_does_not_bypass_location_requirements) ... ok
 test_rejects_duplicate_ids_and_flags (test_soat_issue.IssueListTest.test_rejects_duplicate_ids_and_flags) ... ok
 test_rejects_partial_annotation_coverage (test_soat_issue.IssueListTest.test_rejects_partial_annotation_coverage) ... ok
 test_rejects_pending_review_and_missing_high_oms (test_soat_issue.IssueListTest.test_rejects_pending_review_and_missing_high_oms) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 3.244s
+Ran 52 tests in 3.408s
 
 OK
