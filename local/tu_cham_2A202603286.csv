@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Hiểu cách lập kế hoạch thu thập dữ liệu theo kịch bản và ma trận phủ điều kiện ánh sáng/phụ kiện.",Ôn lại tiêu chí chọn tập công khai và cách phân bổ chỉ tiêu theo từng ô thiếu trong ma trận phủ.
+Synthetic & domain gap,Day 17–18,2,"Nắm rõ nguyên tắc dữ liệu synthetic chỉ dùng cho tập train và không cần phiếu đồng ý.",Đọc lại phần phân tích domain gap giữa dữ liệu mô phỏng và dữ liệu thật trong báo cáo nhóm.
+Pipeline & active learning,Day 19,2,"Biết xây dựng quy trình máy quét cờ trước rồi người mở ảnh xác nhận để ưu tiên mẫu khó.",Xem lại cách ước lượng tỷ lệ lỗi lọt từ mẫu ngoài cờ trong Ô 4 cùng thành viên kiểm chéo.
+Road elements & SVM,Day 20,2,"Hiểu nguyên tắc kiểm tra định dạng nhãn hình học và phân tách bài toán trước khi huấn luyện.",Ôn lại quy ước kiểm chất lượng nhãn hình học để liên hệ với bài toán kiểm landmark cabin.
+Gán nhãn DMS & OMS,Day 21–22,3,"Nắm chắc quy ước 4 nhóm nhãn frame DMS, 3 loại sự kiện 30 fps và cách tính EAR/MAR từ 50 điểm Bài 3.","Kiểm chéo phần code Bài 3 (TODO-5) và issue list tổng hợp của Đỗ Tuấn Long để đảm bảo nhất quán."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-3, TODO-4, điểm cộng MAR/kịch bản, xác nhận 6 cờ DMS trên CAB-B01 và viết ket-qua/prompt_ai.md đạt 5/5 sai và 5/5 đúng.","Mở PR nhánh feat/anh-dms-events, kiểm chéo T10/T16/T21–T23 với Đỗ Tuấn Long và nộp file Ô 5 riêng lên LMS."
