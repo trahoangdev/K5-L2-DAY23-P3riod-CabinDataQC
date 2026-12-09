@@ -223,6 +223,75 @@ class DmsEventsAndMetricsTest(unittest.TestCase):
         # D5: staggered short drops (left 10..12 = 3f, right 13..15 = 3f)
         self.assertEqual(run_ear(mk_rows(), {("c", f): self._make_dual_eye_points(0.04 if 10 <= f <= 12 else 0.28, 0.04 if 13 <= f <= 15 else 0.28) for f in range(30)}), [])
 
+    def test_missing_frame_gap_splits_todo3_events(self):
+        # 8 frame eye=closed ở 0..7 và 8 frame ở 100..107 -> không được nối thành 16 frame (0-107)
+        frames_no_flag = list(range(0, 8)) + list(range(100, 108))
+        rows = [
+            {"clip": "c_gap", "frame": str(f), "eye": "closed", "mouth": "closed", "head": "front", "gaze": "road"}
+            for f in frames_no_flag
+        ]
+        with patch.object(qc, "FLAGS", []):
+            qc.todo3_dms_su_kien_vs_frame({"frames": {"c_gap": rows}, "events": {}})
+            self.assertEqual(qc.FLAGS, [])
+
+        # Nếu đoạn sau đủ 16 frame liên tục (100..115) thì chỉ cờ đúng 100-115
+        frames_one_flag = list(range(0, 8)) + list(range(100, 116))
+        rows2 = [
+            {"clip": "c_gap", "frame": str(f), "eye": "closed", "mouth": "closed", "head": "front", "gaze": "road"}
+            for f in frames_one_flag
+        ]
+        with patch.object(qc, "FLAGS", []):
+            qc.todo3_dms_su_kien_vs_frame({"frames": {"c_gap": rows2}, "events": {}})
+            self.assertEqual([(x["quy_tac"], x["vi_tri"]) for x in qc.FLAGS], [("frame_thieu_su_kien", "100-115")])
+
+    def test_missing_frame_gap_splits_todo4_ear(self):
+        # 3 frame EAR thấp ở 0..2 và 3 frame ở 50..52 (liền kề trong rows nhưng cách nhau số frame) -> không được nối thành 6 frame
+        fids = list(range(0, 3)) + list(range(50, 53)) + list(range(60, 80))
+        rows_gap = [
+            {"clip": "c_ear_gap", "frame": str(f), "eye": "open", "mouth": "closed", "head": "front", "gaze": "road"}
+            for f in fids
+        ]
+        diem = {("c_ear_gap", f): self._make_eye_points(0.05 if (f <= 2 or 50 <= f <= 52) else 0.28) for f in fids}
+        with patch.object(qc, "FLAGS", []):
+            qc.todo4_dms_ear({"frames": {"c_ear_gap": rows_gap}, "diem": diem})
+            self.assertEqual(qc.FLAGS, [])
+
+        # Đoạn sau đủ 5 frame liên tục (50..54) -> chỉ cờ đúng 50-54
+        fids2 = list(range(0, 3)) + list(range(50, 55)) + list(range(60, 80))
+        rows_gap2 = [
+            {"clip": "c_ear_gap", "frame": str(f), "eye": "open", "mouth": "closed", "head": "front", "gaze": "road"}
+            for f in fids2
+        ]
+        diem2 = {("c_ear_gap", f): self._make_eye_points(0.05 if (f <= 2 or 50 <= f <= 54) else 0.28) for f in fids2}
+        with patch.object(qc, "FLAGS", []):
+            qc.todo4_dms_ear({"frames": {"c_ear_gap": rows_gap2}, "diem": diem2})
+            self.assertEqual([(x["quy_tac"], x["vi_tri"]) for x in qc.FLAGS], [("ear_vs_nhan", "50-54")])
+
+    def test_missing_frame_gap_splits_mar(self):
+        # 5 frame MAR cao ở 0..4 và 5 frame ở 80..84 -> không được nối thành 10 frame (0-84)
+        fids = list(range(0, 5)) + list(range(80, 85))
+        rows = [
+            {"clip": "c_mar_gap", "frame": str(f), "eye": "open", "mouth": "talk", "head": "front", "gaze": "road"}
+            for f in fids
+        ]
+        diem = {("c_mar_gap", f): self._make_mouth_points(0.90) for f in fids}
+        L = {"frames": {"c_mar_gap": rows}, "diem": diem, "events": {}, "manifest": [], "kich_ban": {}}
+        with patch.object(qc, "FLAGS", []):
+            qc.tuychon_dms_mar_kich_ban(L)
+            self.assertEqual(qc.FLAGS, [])
+
+        # Đoạn sau đủ 10 frame liên tục (80..89) -> chỉ cờ đúng 80-89
+        fids2 = list(range(0, 5)) + list(range(80, 90))
+        rows2 = [
+            {"clip": "c_mar_gap", "frame": str(f), "eye": "open", "mouth": "talk", "head": "front", "gaze": "road"}
+            for f in fids2
+        ]
+        diem2 = {("c_mar_gap", f): self._make_mouth_points(0.90) for f in fids2}
+        L2 = {"frames": {"c_mar_gap": rows2}, "diem": diem2, "events": {}, "manifest": [], "kich_ban": {}}
+        with patch.object(qc, "FLAGS", []):
+            qc.tuychon_dms_mar_kich_ban(L2)
+            self.assertEqual([(x["quy_tac"], x["vi_tri"]) for x in qc.FLAGS], [("mar_vs_nhan", "80-89")])
+
 
 if __name__ == "__main__":
     unittest.main()

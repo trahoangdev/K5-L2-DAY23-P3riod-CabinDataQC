@@ -42,6 +42,27 @@ def gop_frame(frames, gap=1):
         else: out.append([f, f])
     return out
 
+def doan_lien_tiep(rows, conds):
+    """Tách đoạn liên tục có cond=True và số frame tăng đúng 1 -> list (i0, i1) theo chỉ số rows."""
+    out, start, prev_f = [], None, None
+    for i, (r, ok) in enumerate(zip(rows, conds)):
+        f = int(r["frame"])
+        if ok:
+            if start is None:
+                start = i
+            elif f != prev_f + 1:
+                out.append((start, i - 1))
+                start = i
+            prev_f = f
+        else:
+            if start is not None:
+                out.append((start, i - 1))
+                start = None
+            prev_f = None
+    if start is not None:
+        out.append((start, len(rows) - 1))
+    return out
+
 # =====================================================================
 # Nạp lô — đã viết sẵn, không cần sửa
 # =====================================================================
@@ -208,7 +229,7 @@ def todo3_dms_su_kien_vs_frame(L):
         evs = L["events"].get(clip, [])
         for ten, cot, gt in anh_xa:
             min_f = SO_FRAME_TOI_THIEU[ten]
-            for i0, i1 in runs([r[cot] == gt for r in rows]):
+            for i0, i1 in doan_lien_tiep(rows, [r[cot] == gt for r in rows]):
                 do_dai = i1 - i0 + 1
                 if do_dai < min_f:
                     continue
@@ -247,7 +268,7 @@ def todo4_dms_ear(L):
             baseline = statistics.median(ear_mo)
             nguong = 0.45 * baseline
             thap = [r["eye"] == "open" and v is not None and v < nguong for r, v in zip(rows, ears)]
-            for i0, i1 in runs(thap):
+            for i0, i1 in doan_lien_tiep(rows, thap):
                 if i1 - i0 + 1 >= 5:
                     f0, f1 = int(rows[i0]["frame"]), int(rows[i1]["frame"])
                     ear_tb = statistics.mean(ears[i] for i in range(i0, i1 + 1))
@@ -256,7 +277,7 @@ def todo4_dms_ear(L):
         doan_theo_mat.sort(key=lambda x: (x[0], x[1]))
         gop = []
         for f0, f1, mats, base, etb in doan_theo_mat:
-            if gop and f0 <= gop[-1][1] + 1:
+            if gop and f0 <= gop[-1][1]:
                 gop[-1][1] = max(gop[-1][1], f1)
                 for m in mats:
                     if m not in gop[-1][2]:
@@ -451,7 +472,7 @@ def tuychon_dms_mar_kich_ban(L):
             d = diem_dung_duoc(L, clip, int(r["frame"]))
             mars.append(mar(d))
         cao = [r["mouth"] != "yawn" and v is not None and v >= MAR_NGUONG for r, v in zip(rows, mars)]
-        for i0, i1 in runs(cao):
+        for i0, i1 in doan_lien_tiep(rows, cao):
             if i1 - i0 + 1 >= 10:
                 f0, f1 = int(rows[i0]["frame"]), int(rows[i1]["frame"])
                 mar_tb = statistics.mean(mars[i] for i in range(i0, i1 + 1))
