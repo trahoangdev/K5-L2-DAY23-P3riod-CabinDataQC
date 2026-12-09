@@ -1,0 +1,13 @@
+test_csv_bom_and_invalid_position (test_qc.GradingTest.test_csv_bom_and_invalid_position) ... ok
+test_duplicate_and_clip_warning_do_not_increase_recall (test_qc.GradingTest.test_duplicate_and_clip_warning_do_not_increase_recall) ... ok
+test_optional_false_positive_does_not_lower_required_precision (test_qc.GradingTest.test_optional_false_positive_does_not_lower_required_precision) ... ok
+test_overlapping_location_does_not_match_other_type (test_qc.GradingTest.test_overlapping_location_does_not_match_other_type) ... ok
+test_report_comparison_ignores_order_and_preserves_counts_and_evidence (test_qc.GradingTest.test_report_comparison_ignores_order_and_preserves_counts_and_evidence) ... ok
+test_thresholds_are_closed_at_lower_bound (test_qc.GradingTest.test_thresholds_are_closed_at_lower_bound) ... ok
+test_ffmpeg_no_output_is_an_error (test_qc.StudentToolsTest.test_ffmpeg_no_output_is_an_error) ... ok
+test_missing_age_can_be_reported_alongside_duplicate_seat (test_qc.StudentToolsTest.test_missing_age_can_be_reported_alongside_duplicate_seat) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
