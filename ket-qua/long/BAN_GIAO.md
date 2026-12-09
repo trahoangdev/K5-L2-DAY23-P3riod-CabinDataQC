@@ -1,79 +1,66 @@
 # Bàn giao phần Đỗ Tuấn Long · Day 23
 
-MSSV **2A202604066** · P3riod · K5-L2 · ngày 09/12/2026 (GMT+7).
-Nguồn phân công: [Phan_Cong_Chi_Tiet](https://docs.google.com/spreadsheets/d/175pjR4_pfA2YVZNmNlSF5VXEn4z_tfIvVTldtj7v1bA/edit?gid=706319692#gid=706319692).
-Nhánh làm việc: `codex/long-dms-bai3`. Bàn giao bằng hai commit: code/kiểm thử và bằng chứng/bản nháp. Chưa push, chưa cập nhật bảng phân công hoặc nộp LMS.
+MSSV **2A202604066** · P3riod · K5-L2. Nguồn phân công: [Google Sheets](https://docs.google.com/spreadsheets/d/175pjR4_pfA2YVZNmNlSF5VXEn4z_tfIvVTldtj7v1bA/edit?gid=706319692#gid=706319692).
 
-## Trạng thái theo task
+## Kết quả hiện tại sau tích hợp
 
-| Task | Kết quả | Phần còn lại |
-| --- | --- | --- |
-| T01 · cả nhóm | Đã tạo `.venv`, cài requirements và OpenCV, baseline 30 cờ, xuất 3 PNG demo, chạy bộ test | Không đại diện cho setup máy của ba thành viên khác |
-| T10 · TODO-5 | Hoàn thành cấu trúc Bài 3, gộp frame, kiểm theo group | Dương Quốc Anh kiểm chéo |
-| T16 · vị trí Bài 3 | Hoàn thành ngoài hộp, nhảy điểm, thứ tự dọc mức thấp | Dương Quốc Anh kiểm chéo, mở ca tư thế ngửa |
-| T21 · xác nhận Bài 3 | Xuất đủ 7 cờ, 7 frame đầy đủ + 7 crop + CSV tọa độ | Người kiểm cần mở ảnh và chốt quyết định; phụ thuộc bản cuối T18 |
-| T22 · mẫu ngoài cờ | Chọn 5 ảnh OMS + 2 clip DMS không bị cờ ở bản hiện tại; xuất bằng chứng; phát hiện 1 mâu thuẫn bảng | Chọn lại mẫu sau T18, mở toàn clip/ảnh và ghi số lỗi; chưa có tỷ lệ lỗi lọt |
-| T23 · hợp nhất issue | Khởi tạo 7 dòng đúng 11 cột, không có dòng ví dụ; có công cụ soát | Chờ đóng góp T19/T20 và DMS sự kiện/EAR; chưa đủ 20 dòng, chưa phủ OMS cao, chưa xác nhận bằng mắt |
-| T26 · cá nhân | Có báo cáo cá nhân và mẫu Ô 5 trong `local/` | Long tự xác nhận nội dung, tự chấm và nộp LMS |
+Đã tích hợp ba nhánh Chung/Anh/Trà vào **codex/long-dms-bai3**, giữ phần TODO-5/vị trí Bài 3 của Long. Xung đột được giải quyết bằng cách giữ cả hai import và các nguồn issue, không ghi đè đóng góp. Đây là bản tích hợp trên nhánh Long, chưa tự đánh dấu T18 đóng băng hoặc chốt quyết định lô thay Trà/Chung.
 
-T03/T04/T05/T09/T15/T24 cần Long kiểm chéo: code sự kiện, EAR, MAR/kịch bản vẫn là `pass`, chưa có prompt AI hoặc issue của Dương Quốc Anh. Chưa có sản phẩm để nghiệm thu. Không triển khai thay các TODO của người khác trong nhánh này.
+- **47/47 test đạt**. CAB-L01: phần bắt buộc precision/recall **100% (26/26)**, 40/40 điểm script thử. Phần điểm cộng: precision 50%, recall 100% (5/5), cần đọc log để phân biệt ứng viên với lỗi thật. Không suy ra chỉ số CAB-B01 từ đáp án luyện.
+- `ket-qua/report_CAB-B01.csv`: **71 cờ**, gồm hồ sơ 29, DMS 22, OMS 20; mức cao tương ứng 26/15/10.
+- `ket-qua/issue_list.csv`: **51 dòng** có quyết định từ người phụ trách, **49 loi_that + 2 hop_le**. Đúng 11 cột, khớp report, không trùng cờ, không thiếu ảnh, đủ **10/10 OMS cao**.
+- Bảy cờ Bài 3 của Long vẫn ở `issue_bai3_cho_kiem.csv`; chưa có xác nhận bằng mắt nên không đưa vào số dòng đã xác nhận.
+- Bản sửa báo cáo cá nhân của người dùng được giữ nguyên, không tự ghi đè hoặc đưa vào commit mới.
 
-## Code và kết quả kiểm thử
+## Mã issue và nguồn
 
-- `src/qc_bai3.py`: quy tắc độc lập; `src/kiem_cabin.py` chỉ thêm import và gọi vào đúng hai hàm Long phụ trách để giảm xung đột khi merge.
-- Point ID trùng được kiểm trong từng group; thiếu toàn bộ skeleton khác với các dòng vẫn tồn tại nhưng Outside. Điểm vừa Occluded vừa Outside luôn có cờ.
-- Tâm mắt/lông mày trái phải nằm bên trái ảnh. Hai cặp đảo cùng đoạn chỉ tạo một cờ.
-- Điểm có tọa độ, `outside=0`, kể cả Occluded, vẫn được kiểm so hộp mặt. Outside hoặc tọa độ trống không được dùng để kết luận vị trí.
-- Nhảy điểm: khoảng dịch tâm các Point ID Visible chung của cùng skeleton/group giữa hai frame kề nhau lớn hơn 10% chiều rộng mặt ở frame sau. Không nối qua đoạn thiếu frame/group. Không dùng skeleton đang đảo trái/phải hoặc ngoài hộp làm mốc chuyển động.
-- Thứ tự dọc chỉ là ứng viên mức thấp, không tự sửa nhãn; còn hạn chế khi mặt quay/ngửa, điểm bị che, hộp mặt sai hoặc chuyển động nhanh hợp lệ.
-- 28 test pass: 8 test gốc + 14 test Bài 3 + 6 test soát issue. Kiểm các biên 10%/lớn hơn 10%, hộp mặt, nhiều group, Outside khẩu trang, Occ+Out, thay đổi độ che, gián đoạn frame và khớp đáp án luyện.
+| Phạm vi | Mã chung | Số dòng | Trạng thái nguồn |
+| --- | --- | ---: | --- |
+| Hồ sơ Trà | I-001..I-029 | 29 | Đối chiếu bảng; ghi chú vẫn chờ Chung kiểm chéo |
+| DMS Anh | I-030..I-035 | 6 | Kết luận kiểm tay của Anh, có ảnh |
+| OMS Chung | I-036..I-051 | 16 | Kết luận kiểm tay của Chung, có 16 crop |
 
-| Phạm vi | Cờ | Precision bắt buộc | Recall bắt buộc | Vị trí Bài 3 |
-| --- | ---: | ---: | ---: | --- |
-| Baseline CAB-L01 | 30 | 26,7% | 30,8% (8/26) | Chưa có |
-| Toàn script hiện tại CAB-L01 | 35 | 33,3% | 42,3% (11/26) | 2 lỗi trúng / 0 cờ nhầm |
-| Chỉ phần Long CAB-L01 | 5 | 100% (3/3) | 100% (3/3) | 100% precision và recall (2/2) |
+OMS cao là **I-036..I-045**. Bốn OMS nâng cao lỗi thật là **I-046..I-049**; đối chứng hợp lệ là **I-050** (ảnh 37) và **I-051** (ảnh 10). Trẻ bị sót ở ảnh 36 `ann=237` là **I-048**.
 
-Số liệu chỉ phần Long giới hạn ở CAB-L01-002/004/007/008/011, không phải mức đạt cả nhóm. Không cờ nhầm CAB-L01-005 (kính) và CAB-L01-012 (khẩu trang). Toàn script chưa đạt ngưỡng nhóm vì TODO-1/2/3/4/6/7 và các nhóm nâng cao khác chưa được làm; checker phiếu cơ bản vẫn cờ nhầm synthetic, checker danh tính cơ bản vẫn cờ bẫy “GPS tắt”. Xem ba log `cham_*_CAB-L01.txt` để đối chiếu số liệu chưa làm tròn.
+`t23/doi_ma_issue.csv` giữ toàn bộ mã gốc và nguồn để các báo cáo cũ còn tra được. Script gộp chỉ đổi mã, không tự sửa quyết định/hành động. Chạy lại với cùng bảng đổi mã sẽ giữ nguyên mã đã cấp.
 
-## Cờ Bài 3 trên CAB-B01
+`ket-qua/chung/issue_oms_chung_original.csv` giữ nguyên file nhận. Sáu dòng có dấu phẩy chưa được quote đã được chuẩn hóa ở bản riêng `issue_oms_chung.csv`; xem `ket-qua/chung/README.md`. Không sửa file Zalo gốc.
 
-`report_Long_CAB-B01.csv` có 7 cờ: 4 cao, 2 trung bình, 1 thấp. Toàn bản script hiện tại có 71 cờ; đây là snapshot trước tích hợp, chưa phải report cuối T18.
+Các CSV nguồn của Anh và Trà lần lượt ở `ket-qua/anh/issue_dms_anh.csv` và `ket-qua/tra/issue_hoso_tra.csv`, lấy từ đúng nhánh bàn giao. Hash nguồn, commit và số đếm ở `t23/kiem_tra_ban_giao.json`.
 
-| Mã | Clip / đoạn | Quy tắc | Frame ảnh đại diện | Đối chiếu dữ liệu |
-| --- | --- | --- | ---: | --- |
-| LONG-001 | cab_1002 / 30–60 | dao_trai_phai | 45 | Cả mắt và lông mày đảo thứ tự x theo ảnh |
-| LONG-002 | cab_1005 / 200–209 | trung_point_id | 204 | ID 20 có hai dòng trong F1, thiếu ID 21 |
-| LONG-003 | cab_1006 / 220–230 | occ_va_out | 225 | ID 27 có occluded=1 và outside=1 |
-| LONG-004 | cab_1006 / 20–80 | thieu_skeleton | 50 | Không có dòng longmayphai trong F1 |
-| LONG-005 | cab_1001 / 180–181 | nhay_diem | 180 | moingoai dịch vượt ngưỡng rồi trở lại; mở cả 179/180/181 trước khi chọn frame cần sửa |
-| LONG-006 | cab_1006 / 122–188 | thu_tu_doc | 155 | Cả 67 frame có head=up: có thể là tư thế ngửa hợp lệ; chưa kết luận lỗi |
-| LONG-007 | cab_1007 / 90 | diem_ngoai_hop | 90 | ID 11=(851.9,447.5) vượt hộp mặt; kiểm xem sai điểm hay sai hộp |
+## T22 và giới hạn kiểm tay
 
-Tọa độ đại diện ở `toa_do_doi_chieu.csv`; ảnh/crop ở `../issue/LONG-*_frame.png` và `LONG-*_crop.png`. Các dòng `cho_kiem_tay` không được tính là đã xác nhận. Không tự đổi cờ thành lỗi thật. Ảnh được xuất bằng `xem.py`, chưa có người xác nhận bằng mắt trong phiên này.
+Report tích hợp gắn cờ cả **8/8 clip DMS**, vì thế không còn clip thỏa DoD gốc “clip không bị cờ”. Không tiếp tục dùng cab_1003/cab_1008 làm mẫu ngoài cờ. Lỗi thiếu sự kiện cab_1003:230–277 đã được script bắt, có mã **I-033**; không còn được tính là lỗi lọt của bản hiện tại.
 
-Theo yêu cầu không đưa ảnh mặt/video vào AI ở bảng phân công và `mau/prompt_ai.md`, chỉ schema, code và tọa độ được phân tích; ảnh/video chỉ được giải mã và xuất local cho người kiểm. Chưa có bằng chứng để ghi “đã mở ảnh/video” vào Ô 4.
+Có 22 ảnh OMS không cờ. Đã chọn có hệ thống 5 ảnh **1/7/16/29/40**, tại các vị trí cách đều trên danh sách tăng dần. Ảnh đã xuất local, bảng kết quả ở `t23/mau_ngoai_co_CAB-B01.csv`, trạng thái **cho_kiem_tay**, số lỗi để trống. Đây không phải mẫu ngẫu nhiên đại diện toàn lô.
 
-## Mẫu ngoài cờ và việc bàn giao
+Hai đoạn thay thế được đề xuất tại `t23/de_xuat_doan_DMS_khong_co.csv`: cab_1001:0–59 và cab_1002:270–329. Các đoạn không có cờ theo report hiện tại, nhưng clip vẫn có cờ ở chỗ khác; không tự xem là đạt DoD. Nhóm cần thống nhất cách thay thế và người kiểm cần xem toàn đoạn.
 
-- Danh sách mẫu dựa trên **toàn bộ report hiện tại**, không chỉ riêng cờ Bài 3: OMS 1/13/22/31/40; DMS cab_1003/cab_1008. Chọn đều trên danh sách không cờ được sắp tăng dần, không dùng đáp án CAB-B01. Đây là mẫu có hệ thống, không đại diện ngẫu nhiên cho toàn lô.
-- `mau_ngoai_co.csv` giữ trống số lỗi để người kiểm điền. Có ảnh OMS đã vẽ nhãn, bốn frame mỗi clip và đồ thị EAR/MAR. Bốn frame chỉ để định hướng, cần xem toàn clip khi xác nhận sự kiện. Bổ sung ảnh `cab_1003` frame 250 để mở đoạn bị thiếu sự kiện.
-- Đối chiếu `frames.csv` và `events.csv` phát hiện `cab_1003` frame 230–277: **48 frame eye=closed, không có sự kiện eyes_closed phủ đoạn này**; sự kiện cùng loại duy nhất là 60–104. Đây là lỗi bỏ lọt của script hiện tại do TODO-3 còn trống; đã ghi riêng `phat_hien_ngoai_co.csv`, không giả vờ là cờ script và không trộn vào issue list.
-- Bàn giao phát hiện này cho Dương Quốc Anh (TODO-3), kết quả lấy mẫu cho Hoàng Quốc Chung (Ô 4). Chưa tính tỷ lệ lỗi lọt hoặc precision kiểm tay vì chưa xem đủ ảnh/clip và chưa có bản cuối T18.
-- Sau T18, đối chiếu lại toàn bộ mẫu và cờ. Chờ Chung gửi đủ OMS cao và Trà gửi hồ sơ, thêm cờ DMS sự kiện/EAR từ Anh; giữ mã issue duy nhất, chốt `loi_that`/`hop_le`, chạy công cụ soát. Không thêm dòng lặp để đủ 20.
+**Chưa có kết quả kiểm tay mới hoặc tỷ lệ lỗi lọt. Không điền 0 lỗi/0%.** Theo yêu cầu không đưa ảnh mặt/video vào AI ở bảng phân công và mẫu prompt, trợ lý chỉ phân tích code/bảng/tọa độ và xuất ảnh local. Nguồn xác nhận bằng mắt của 22 issue DMS/OMS là Anh/Chung; không ghi 51 dòng issue là 51 lần mở ảnh. Hồ sơ 29 dòng chỉ đối chiếu bảng và có các clip dùng chung phiếu.
 
-## Tái tạo và soát
+## Trạng thái công việc của Long
 
-Chạy từ gốc repo bằng PowerShell:
+| Task | Trạng thái hiện tại |
+| --- | --- |
+| T10, T16 | Code đã xong; 5/5 lỗi trong phạm vi Long trên CAB-L01; chờ Anh kiểm chéo |
+| T21 | 7 cờ/ảnh/crop/tọa độ đã đủ; còn xác nhận bằng mắt và phân biệt lỗi điểm/hộp/tư thế hợp lệ |
+| T22 | Đã chọn lại 5 OMS; chưa kiểm tay; không có DMS ngoài cờ theo DoD gốc |
+| T23 | Gộp 51 dòng và soát đạt; đủ 100% OMS cao; chưa xem là đóng băng toàn bộ hồ sơ trước khi nhóm chốt các phần còn lại |
+| T26 | Báo cáo cá nhân và Ô 5 local có sẵn; người dùng tự xác nhận, tự chấm và nộp LMS |
+
+Kiểm chạy phần Anh: TODO-3/4 và bộ 5 sai/5 đúng trong prompt đều có test đạt, bắt các ca luyện yêu cầu; I-030/I-031 phân biệt sửa điểm do lóa kính với sửa nhãn eye. Các quy tắc dùng runs theo chỉ số hàng chưa tách gián đoạn số frame, cần lưu ý nếu sau này dữ liệu bị thiếu frame; CAB-L01/B01 hiện có đủ frame liên tục. Chưa xác nhận trình bày phút 55–60 hoặc nghiệm thu quy tắc ngoài dữ liệu hiện tại thay người kiểm chéo.
+
+## Tái tạo và chuyển giao
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -X utf8 src/ban_giao_long.py
-.\.venv\Scripts\python.exe -X utf8 src/soat_issue.py --report ket-qua/long/report_hien_tai_CAB-B01.csv
+.\.venv\Scripts\python.exe -X utf8 src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
+.\.venv\Scripts\python.exe -X utf8 src/gop_issue.py --source tra=ket-qua/tra/issue_hoso_tra.csv --source anh=ket-qua/anh/issue_dms_anh.csv --source chung=ket-qua/chung/issue_oms_chung.csv
+.\.venv\Scripts\python.exe -X utf8 src/soat_issue.py
 ```
 
-Lệnh bàn giao tái tạo hai report hiện tại, report baseline/lọc riêng Long, log chấm, ảnh và CSV tọa độ. Không ghi đè issue list hoặc bảng kết quả lấy mẫu đã có. `snapshot.sha256` ghi hash code và report của lần xuất. Nếu đổi code hoặc tích hợp, chạy lại và kiểm tay lại các dòng liên quan.
+Lệnh gộp từ chối nguồn còn chờ kiểm, cờ không khớp, trùng cờ, thiếu ảnh hoặc thiếu OMS cao; không tự sửa quyết định. Log hiện tại ở `t23/kiem_thu_tich_hop.txt`, `t23/cham_CAB-L01.txt`, `t23/soat_issue.txt`.
 
-Lệnh soát hiện phải trả mã 1: còn 7 dòng chờ kiểm, thiếu 20 dòng đã xác nhận và chưa có 3 cờ OMS cao trong snapshot. Khi có report cuối, dùng mặc định `--report ket-qua/report_CAB-B01.csv`. Công cụ chỉ kiểm cấu trúc/đường dẫn/độ phủ, không thay người xem ảnh.
+`src/ban_giao_long.py` xuất lại bằng chứng Bài 3 và report hiện tại; baseline đọc snapshot phát hành đã lưu, không tính lại từ các hàm hồ sơ đã được Trà thay đổi. Bảng mẫu cũ `mau_ngoai_co.csv` chỉ là lịch sử, dùng bảng `t23/` cho lần bàn giao này.
 
-Chưa sửa dữ liệu trong `lo/` hoặc `luyen/`; chưa điền thay Ô 4, chưa nộp LMS và chưa cập nhật Google Sheets.
+Nội dung để Long chuyển Chung: **t23/gui_Chung.md**. Chưa tự gửi tin, chưa điền Ô 4 hoặc quyết định lô, chưa cập nhật Google Sheets hoặc nộp LMS. Giữ nguyên dữ liệu `lo/`, `luyen/` và Ô 5 chỉ ở `local/`.

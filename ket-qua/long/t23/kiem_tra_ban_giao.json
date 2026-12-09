@@ -1,0 +1,82 @@
+{
+  "source_refs": {
+    "origin/feat/tra-hoso": "f9a60c46ebbfff9a21edc00a53b6b0de755217b3",
+    "origin/feat/anh-dms-events": "547838204a8eca3f06561af5deccd20f034ba32e",
+    "origin/feat/chung-oms": "8c9624647049354d79f64029340e96009e387e5f"
+  },
+  "sha256": {
+    "src/kiem_cabin.py": "484ff05df4375511c792051572848074fd7a5c1267ee51568c9a64114e63ca3a",
+    "src/qc_bai3.py": "de98196900b754eec6336aca1199af5c048c0134dcb10b7a08b462f724f8eaff",
+    "src/hoso_qc.py": "2fc396ed3fa7fdf611852ec57788cc03f5e446169e53eecc13eba0428f93b7e7",
+    "src/gop_issue.py": "38bf40af8fe16618157d36baa12a6dfc2631eb334b016a18deb87bdd272ecba1",
+    "src/soat_issue.py": "3c46d3d49566bceeda7198eadd5ce7021f1402524823c5c68133137091165b4b",
+    "ket-qua/report_CAB-B01.csv": "4a4275d676eae8ef95db0c422890a1bbf8c6d69359170f02646463d38a9cebc7",
+    "ket-qua/issue_list.csv": "8568f43075d09021ca1dcc3747095416b55dc96f8f3eb723582eb695c9586f4d",
+    "ket-qua/chung/issue_oms_chung_original.csv": "a3ffeb23d0ae529347c37b5c57e25017ff56d06257439d34d473228b69284c91",
+    "ket-qua/chung/issue_oms_chung.csv": "71869414b5047474ae20f912dc6288b2aa2d1b266f7a4f8bd0b5bf8a9c1f66a1",
+    "ket-qua/anh/issue_dms_anh.csv": "3f8b473d82060677a3dd659cfc7c40dffaab487e9cd5b136754a1e01f6ef0906",
+    "ket-qua/tra/issue_hoso_tra.csv": "878c40b9ffcde277cd3908b0f4e289ee85c3503d2a4d7731e9b51f497106ffad",
+    "ket-qua/long/t23/doi_ma_issue.csv": "77fe2278f7a2b093ef7a50c38da6e0c8dc87ba6c6baa19d27104e687dc09f207"
+  },
+  "report_count": 71,
+  "report_by_domain": {
+    "hoso": 29,
+    "dms": 22,
+    "oms": 20
+  },
+  "issues_count": 51,
+  "issues_by_domain": {
+    "hoso": 29,
+    "dms": 6,
+    "oms": 16
+  },
+  "decisions": {
+    "loi_that": 49,
+    "hop_le": 2
+  },
+  "oms_high_count": 10,
+  "oms_high_covered": 10,
+  "pending_long_count": 7,
+  "eligible_unflagged_oms": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    13,
+    14,
+    16,
+    20,
+    22,
+    24,
+    25,
+    27,
+    29,
+    30,
+    32,
+    34,
+    35,
+    40
+  ],
+  "selected_unflagged_oms": [
+    1,
+    7,
+    16,
+    29,
+    40
+  ],
+  "eligible_unflagged_dms": [],
+  "manually_reviewed_new_T22": 0,
+  "false_negative_estimate": null,
+  "repaired_chung_ids": [
+    "I-OMS-04",
+    "I-OMS-08",
+    "I-OMS-11",
+    "I-OMS-12",
+    "I-OMS-13",
+    "I-OMS-14"
+  ]
+}

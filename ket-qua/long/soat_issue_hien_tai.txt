@@ -1,12 +1,1 @@
-dòng 2 (LONG-001): chưa có quyết định loi_that/hop_le
-dòng 3 (LONG-002): chưa có quyết định loi_that/hop_le
-dòng 4 (LONG-003): chưa có quyết định loi_that/hop_le
-dòng 5 (LONG-004): chưa có quyết định loi_that/hop_le
-dòng 6 (LONG-005): chưa có quyết định loi_that/hop_le
-dòng 7 (LONG-006): chưa có quyết định loi_that/hop_le
-dòng 8 (LONG-007): chưa có quyết định loi_that/hop_le
-Mới có 0/20 dòng đã xác nhận
-Thiếu OMS cao đã xác nhận: 3 ann=15;18 trung_ghe
-Thiếu OMS cao đã xác nhận: 9 ann=51 tre_ghe_lai
-Thiếu OMS cao đã xác nhận: 12 ann=85 thieu_thuoc_tinh
-Issue list CHƯA đủ điều kiện nộp.
+Đạt: 51 dòng, đủ OMS cao, không thiếu đường dẫn ảnh.

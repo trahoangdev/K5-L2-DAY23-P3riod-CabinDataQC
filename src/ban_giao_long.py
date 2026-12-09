@@ -46,13 +46,12 @@ def main():
         subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "src/kiem_cabin.py"),
                         str(ROOT / directory / name), "--out",
                         str(OUT / f"report_hien_tai_{name}.csv")], cwd=ROOT, check=True)
-    basic = (qc.hoso_danh_tinh_co_ban, qc.hoso_thieu_phieu_co_ban,
-             qc.dms_bang_su_kien, qc.oms_bai1_co_ban)
     own = (qc.todo5_bai3_cau_truc, qc.tuychon_bai3_vi_tri)
     training = qc.nap_lo(str(ROOT / "luyen/CAB-L01"))
-    baseline = run(training, basic)
+    # Hàm hồ sơ cơ bản đã được nhánh Trà thay đổi. Baseline phải là
+    # snapshot phát hành đã lưu, không chạy lại các hàm hiện tại và gọi là baseline.
+    baseline = grade.doc_bang(OUT / "report_baseline_CAB-L01.csv", grade.COT_DOI_CHIEU)
     long_training = run(training, own)
-    csv_write(OUT / "report_baseline_CAB-L01.csv", COLUMNS, baseline)
     csv_write(OUT / "report_Long_CAB-L01.csv", COLUMNS, long_training)
     truth = grade.doc_bang(ROOT / "luyen/dap_an_CAB-L01.csv", grade.COT_DAP_AN)
     for name, flags in (("baseline", baseline), ("hien_tai", grade.doc_bang(
