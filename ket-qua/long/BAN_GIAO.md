@@ -7,7 +7,7 @@ MSSV 2A202604066 · P3riod · K5-L2. Cập nhật tổng hợp bởi Trà/Codex 
 - 52/52 test đạt. CAB-L01: bắt buộc precision/recall 100%/100% (26/26), 40/40 điểm thử; phần cộng precision 50%, recall 100% (5/5).
 - CAB-B01: 71 cờ (hồ sơ 29, DMS 22, OMS 20), mức cao tương ứng 26/15/10.
 - Issue list: **58 dòng, 55 loi_that + 3 hop_le**, đủ 10/10 OMS cao, có ảnh/tọa độ và mã nguồn. Trạng thái 51 dòng trong log cũ của `t23/` là snapshot trước kiểm bổ sung.
-- Bảy cờ Bài 3 đã được AI đối chiếu sơ đồ mô phỏng và CSV theo yêu cầu Trà: 6 lỗi thật, 1 hợp lệ; không ghi thành Long/Anh đã kiểm chéo. Bản chuẩn ở `issue_bai3_da_kiem.csv`; tên cũ `issue_bai3_cho_kiem.csv` giữ tương thích và nay cũng chứa quyết định. Trường người xử lý giữ phân công sửa lỗi, không phải xác nhận người đó đã xem.
+- Bảy cờ Bài 3 được AI đối chiếu ban đầu; sau đó Quốc Anh tự mở đủ bảy crop và đối chiếu CSV, kiểm chéo đạt 6 lỗi thật/1 hợp lệ theo phản hồi do Trà cung cấp. I-056 chỉ sửa frame 180, I-057 ngửa đầu hợp lệ. Quốc Anh cũng xác nhận logic T10/T16 đạt. Bản chuẩn ở `issue_bai3_da_kiem.csv`; tên cũ `issue_bai3_cho_kiem.csv` giữ tương thích và chứa cùng quyết định. Không suy diễn Long đã review phần Anh từ phản hồi này.
 - Ô 4 đã được tổng hợp, quyết định **Hold**; xem [báo cáo nhóm](../../report/team/group_report.md) và [QC cuối](../tra/QC_FINAL.md).
 
 ## Truy vết và lưu ý sửa
@@ -22,6 +22,8 @@ MSSV 2A202604066 · P3riod · K5-L2. Cập nhật tổng hợp bởi Trà/Codex 
 `t23/doi_ma_issue.csv` giữ mã gốc. I-056 nhảy điểm cần sửa frame **180**, frame 181 trở lại bình thường. I-057 ngửa đầu hợp lệ, giữ nguyên. Chi tiết từng ca ở `../tra/xac_nhan_bai3.json`. I-036…045 bao phủ OMS cao; I-050/I-051 là đối chứng hợp lệ do Chung bàn giao. Bản OMS nhận gốc vẫn ở `../chung/issue_oms_chung_original.csv`, không sửa file nhận gốc.
 
 ## T22 và giới hạn
+
+Quốc Anh đã tự mở lại cả năm ảnh OMS và hai contact sheet DMS dưới đây, xác nhận khớp và không thấy lỗi bổ sung trong phạm vi mẫu, đồng ý giữ giới hạn T22 và Hold (theo phản hồi do Trà cung cấp). Đây là kiểm chéo mẫu, chưa có chấp thuận của Coach thay thế DoD clip ngoài cờ.
 
 Năm ảnh OMS 1/7/16/29/40 đã được AI kiểm trực quan sơ đồ và CSV, chưa thấy lỗi bổ sung trong phạm vi kiểm. Kết quả và bằng chứng ở `t23/mau_ngoai_co_CAB-B01.csv`; không suy ra tỷ lệ lỗi lọt toàn lô bằng 0%.
 
@@ -40,4 +42,4 @@ python -X utf8 src/soat_issue.py
 
 Script gộp chỉ đổi mã, không sửa kết luận. `ban_giao_long.py` tái tạo ảnh/report nhưng không ghi đè bảng đã có quyết định về chờ kiểm. Validator chấp nhận vị trí trống riêng với DMS cấp clip và vẫn buộc khớp report cấp clip; OMS/hồ sơ phải có vị trí. Log cuối ở `../tra/final/`; log `t23/` giữ lịch sử tích hợp trước kiểm bổ sung.
 
-Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T21 có kết quả bổ sung có AI nhưng còn kiểm chéo người; T22 có giới hạn clip ngoài cờ; T23 gộp và soát 58 dòng. T18/T25/T27 cần nhóm review hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.
+Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T10/T16/T21 và bảng 58 issue T23 đã được Quốc Anh kiểm chéo theo phản hồi; mẫu T22 đã kiểm chéo nhưng còn giới hạn clip ngoài cờ. Chưa ghi nhận Long kiểm chéo DMS sự kiện/EAR/MAR và prompt AI của Anh. T18/T25/T27 cần nhóm chốt hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.

@@ -4,6 +4,8 @@ Người tổng hợp: Hoàng Trọng Trà — 2A202603342, có Codex hỗ trợ
 
 Theo phản hồi kiểm chéo của Chung do Trà cung cấp, Chung đã tái tạo độc lập PR #1 tại `cd2422d`: 52/52 test đạt, CAB-L01 bắt buộc 100% precision/recall, CAB-B01 71 cờ và chênh lệch report (0, 0); validator đạt 58 issue, đủ 10/10 OMS cao, đầu vào không thay đổi. Chung đã đối chiếu trực tiếp 29 issue hồ sơ, rà Ô 4 và đồng ý quyết định Hold. Đây là ghi nhận phản hồi của Chung; các phần kiểm chéo khác và thống nhất của cả nhóm vẫn cần hoàn tất.
 
+Theo phản hồi của Dương Quốc Anh — 2A202603286 do Trà cung cấp, Quốc Anh đã kiểm chéo đạt logic Bài 3 (T10/T16), bảng 58 issue và bảy cờ I-052…058 sau khi tự mở đủ bảy crop, đối chiếu CSV; xác nhận 6 lỗi thật/1 hợp lệ và chỉ sửa frame 180 ở I-056. Quốc Anh báo 52/52 test đạt, CAB-L01 40/40 điểm thử bắt buộc và bắt đủ 5/5 lỗi điểm cộng (không phải xác nhận điểm cộng cuối cùng của Coach). Quốc Anh cũng đã tự mở lại năm ảnh OMS và hai contact sheet DMS, xác nhận không thấy lỗi bổ sung trong phạm vi mẫu, đồng ý cách ghi giới hạn T22 và quyết định Hold. Chưa ghi nhận phản hồi Long kiểm chéo phần DMS sự kiện/EAR/MAR và prompt AI của Anh.
+
 ## 1. Máy quét gì
 
 | Phần | Phạm vi | Số cờ | Cờ cao |
@@ -24,13 +26,15 @@ Lô luyện CAB-L01: 46 cờ; precision/recall bắt buộc 100%/100% (26/26 l�
 | Trà | I-001…029 | Đối chiếu bảng, khóa và cột gốc; 29 lỗi hồ sơ; đã kiểm chéo bởi Chung trên cd2422d |
 | Anh | I-030…035 | 6 cờ DMS có kết luận và bằng chứng do Anh bàn giao; 6 lỗi thật |
 | Chung | I-036…051 | 16 cờ OMS có kết luận và crop do Chung bàn giao; 14 lỗi thật, 2 hợp lệ |
-| Bổ sung Bài 3 | I-052…058 | AI đối chiếu trực quan sơ đồ mô phỏng và CSV theo yêu cầu Trà; 6 lỗi thật, 1 hợp lệ |
+| Bổ sung Bài 3 | I-052…058 | Lượt đầu có AI hỗ trợ; Quốc Anh đã tự mở bảy crop và đối chiếu CSV để kiểm chéo, xác nhận 6 lỗi thật, 1 hợp lệ |
 
 Tất cả **10/10 OMS mức cao** có kết luận (I-036…045). Tập cờ DMS/OMS có bằng chứng gồm 29 cờ, 26 lỗi thật và 3 hợp lệ: precision quan sát **26/29 ≈ 89,7%** trong tập được chọn. Tập này ưu tiên OMS cao và các quy tắc cần kiểm, không ngẫu nhiên; không suy ra chất lượng toàn lô. 22 cờ đầu kế thừa kết luận kiểm của Anh/Chung, không phải 22 lần AI mở lại ảnh. 29 hồ sơ là đối chiếu bảng, có nhiều clip dùng chung phiếu; không tính thành 29 lần mở ảnh hoặc dùng 55/58 làm precision ảnh.
 
 Bảy cờ Bài 3 đã mở frame đại diện và đối chiếu CSV toàn đoạn; riêng nhảy điểm đã mở cả 179/180/181. Kết quả chi tiết ở `ket-qua/long/issue_bai3_da_kiem.csv` và `ket-qua/tra/xac_nhan_bai3.json`. I-056 phải sửa điểm ở frame **180**, không sửa mù cả 180–181. I-057 là tư thế ngửa hợp lệ, giữ nhãn/điểm. `nguoi_xu_ly` là người được giao xử lý, không phải chữ ký đã review của người đó. Ảnh/video lab là sơ đồ mô phỏng, không có người thật; lượt kiểm bổ sung được ghi rõ trong từng dòng.
 
 ### Mẫu ngoài cờ
+
+Quốc Anh đã tự mở lại đầy đủ các mẫu dưới đây và xác nhận kết quả theo phản hồi do Trà cung cấp. Đây là kiểm chéo phần mẫu đã chọn; không đồng nghĩa nghiệm thu yêu cầu clip hoàn toàn ngoài cờ hoặc có chấp thuận thay thế từ Coach.
 
 - OMS: chọn có hệ thống 5 ảnh **1/7/16/29/40** cách đều trong 22 ảnh không cờ. Đã đối chiếu sơ đồ, box, ghế, age/can_review, belt, mask và pose; **chưa thấy lỗi bổ sung trong 5 ảnh**. Bằng chứng và phạm vi ở `ket-qua/long/t23/mau_ngoai_co_CAB-B01.csv`. Các ngoại lệ hợp lệ gồm người lớn bế trẻ cùng S3, trẻ `can_review=true` và pose bị che có `UNCERTAIN_SCOPE`. Không diễn giải 0/5 thành tỷ lệ lỗi lọt toàn lô bằng 0%.
 - DMS: **8/8 clip đều có cờ**, nên không có clip thỏa điều kiện gốc “clip không bị cờ”. Đã kiểm bổ sung đủ 60 frame cab_1001:0–59 và 60 frame cab_1002:270–329 qua hai contact sheet có số frame; đối chiếu eye/mouth và khoảng sự kiện, chưa thấy lỗi bổ sung trong phạm vi này. Các lần chớp mắt ngắn phù hợp nhãn và dưới ngưỡng sự kiện; đoạn ngáp bắt đầu 46 khớp event 46–103. Đây là hai đoạn không cờ bên trong clip có cờ, **không thay thế hoặc tự đánh dấu đạt DoD clip ngoài cờ**. Xem `ket-qua/tra/mau_doan_dms_da_kiem.csv` và `kiem_ngoai_co_dms_toa_do.csv`.
@@ -45,7 +49,7 @@ Còn **13/71 cờ** ngoài tập 58 dòng trong issue list (9 DMS, 4 OMS); khôn
 
 ## 4. Quyết định lô: HOLD
 
-**Hold lô CAB-B01**, đã được Chung rà soát và nhất trí, vì còn các lỗi chặn sử dụng dữ liệu: thiếu phiếu I-003/I-017; phiếu đã rút C021 tại I-004/I-005 và các dòng liên quan; sai người I-007; lộ danh tính/vị trí/biển số I-001…002 và I-027…029; synthetic trong test I-020…022; rò rỉ người P002 giữa train/test I-023; thiếu phủ ma trận I-024…026 (7/10, 0/10, 8/10). Đạt chỉ số lô luyện không đủ căn cứ Release lô chấm.
+**Hold lô CAB-B01**, đã được Chung rà soát và nhất trí, Quốc Anh cũng đồng ý theo phản hồi do Trà cung cấp, vì còn các lỗi chặn sử dụng dữ liệu: thiếu phiếu I-003/I-017; phiếu đã rút C021 tại I-004/I-005 và các dòng liên quan; sai người I-007; lộ danh tính/vị trí/biển số I-001…002 và I-027…029; synthetic trong test I-020…022; rò rỉ người P002 giữa train/test I-023; thiếu phủ ma trận I-024…026 (7/10, 0/10, 8/10). Đạt chỉ số lô luyện không đủ căn cứ Release lô chấm.
 
 Các lỗi nhãn DMS cần xử lý gồm **I-030…035, I-052…056 và I-058**; I-057 là tư thế ngửa hợp lệ. Các lỗi OMS cần xử lý gồm **I-036…049**, đặc biệt **I-037** (nhãn trẻ sai ở ghế lái), **I-041** (mặt nạ dây phủ bàn tay), **I-045** (thiếu skeleton pose) và **I-048** (sót nhãn trẻ trong ghế trẻ em). I-050/I-051 là đối chứng hợp lệ, giữ nguyên.
 

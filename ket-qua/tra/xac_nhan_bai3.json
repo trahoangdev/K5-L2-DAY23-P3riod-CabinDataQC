@@ -4,48 +4,90 @@
     "quyet_dinh": "loi_that",
     "bang_chung": "ket-qua/issue/LONG-001_crop.png",
     "ket_luan": "Frame 45: điểm xanh của mattrai/longmaytrai nằm bên phải ảnh và đỏ bên trái; CSV toàn đoạn có thứ tự x đảo.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "loi_that",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   },
   {
     "ma_goc": "LONG-002",
     "quyet_dinh": "loi_that",
     "bang_chung": "ket-qua/issue/LONG-002_crop.png",
     "ket_luan": "Frame 204 có hai ID 20 trên mắt trái; CSV toàn 10 frame thiếu ID 21.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "loi_that",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   },
   {
     "ma_goc": "LONG-003",
     "quyet_dinh": "loi_that",
     "bang_chung": "ket-qua/issue/LONG-003_crop.png",
     "ket_luan": "Frame 225: điểm 27=(694.3,379.7) ở trong mặt/mắt, CSV đồng thời occluded=1 và outside=1; toàn 11 frame có mâu thuẫn.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "loi_that",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   },
   {
     "ma_goc": "LONG-004",
     "quyet_dinh": "loi_that",
     "bang_chung": "ket-qua/issue/LONG-004_crop.png",
     "ket_luan": "Frame 50 còn thấy lông mày phải trên sơ đồ nhưng không có điểm đỏ 5–9; CSV toàn 61 frame không có năm ID này.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "loi_that",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   },
   {
     "ma_goc": "LONG-005",
     "quyet_dinh": "loi_that",
     "bang_chung": "ket-qua/issue/tra_review/xem_cab_1001_f180.png",
     "ket_luan": "Đã mở 179/180/181: miệng trên ảnh ổn định, tâm điểm môi ngoài nhảy từ (633.82,436.03) tới (676.73,422.51) rồi trở về (633.59,435.53); khoảng dịch ~18% rộng mặt.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "loi_that",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   },
   {
     "ma_goc": "LONG-006",
     "quyet_dinh": "hop_le",
     "bang_chung": "ket-qua/issue/LONG-006_crop.png",
     "ket_luan": "Frame 155 có tư thế ngửa; mũi nằm cao hơn mắt trên sơ đồ. Toàn 67 frame 122–188 mang head=up; cờ mức thấp là ứng viên hợp lệ.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "hop_le",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   },
   {
     "ma_goc": "LONG-007",
     "quyet_dinh": "loi_that",
     "bang_chung": "ket-qua/issue/LONG-007_crop.png",
     "ket_luan": "Frame 90: ID 11=(851.9,447.5) nằm xa bên phải mặt; face_x2=773.6, vượt 78.3 px. Khẩu trang và mouth=occluded được giữ nguyên.",
-    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7"
+    "phuong_phap": "AI đối chiếu trực quan sơ đồ mô phỏng + CSV, 2026-12-09 GMT+7",
+    "kiem_cheo": {
+      "nguoi": "Dương Quốc Anh — 2A202603286",
+      "phuong_phap": "Tự mở đủ bảy crop và đối chiếu CSV; riêng LONG-005 đối chiếu 179/180/181, chỉ sửa 180",
+      "ket_qua": "loi_that",
+      "nguon": "Phản hồi Quốc Anh do Trà cung cấp trong chat; không phải review GitHub"
+    }
   }
 ]

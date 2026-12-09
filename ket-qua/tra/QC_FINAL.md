@@ -2,6 +2,10 @@
 
 Trà tiến hành kiểm các phần còn lại. Đối chiếu trực quan **sơ đồ mô phỏng** của lab và CSV; không có người thật trong ảnh/video. Kết quả tổng hợp để nhóm kiểm chéo ở [Ô 4](../../report/team/group_report.md).
 
+## Cập nhật kiểm chéo của Quốc Anh
+
+Theo phản hồi Dương Quốc Anh do Trà cung cấp: đã kiểm chéo đạt T10/T16, bảng 58 issue, tự mở đủ bảy crop Bài 3 và đối chiếu CSV, xác nhận 6 lỗi thật/1 hợp lệ. I-056 chỉ sửa frame 180, frame 181 trở lại bình thường; I-057 ngửa đầu hợp lệ. Quốc Anh cũng tự mở năm ảnh OMS 1/7/16/29/40 và hai contact sheet DMS cab_1001:0–59, cab_1002:270–329, xác nhận 0 lỗi bổ sung trong phạm vi mẫu, đồng ý cách ghi giới hạn T22 và Hold. Phản hồi không thay thế điều kiện clip hoàn toàn ngoài cờ hoặc nghiệm thu từ Coach. Phương pháp của lượt kiểm ban đầu và bằng chứng dưới đây được giữ để truy vết.
+
 ## Bảy cờ Bài 3
 
 | Mã mới / gốc | Đối tượng; frame mở | Kết luận và hành động |
