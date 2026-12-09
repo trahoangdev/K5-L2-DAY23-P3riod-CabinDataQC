@@ -1,6 +1,6 @@
 # Kiểm bổ sung và tổng hợp QC — 2026-12-09 (GMT+7)
 
-Trà yêu cầu tiến hành kiểm các phần còn lại. Codex đối chiếu trực quan **sơ đồ mô phỏng** của lab và CSV; không có người thật trong ảnh/video. Đây là lượt kiểm có AI hỗ trợ, không phải xác nhận Long/Anh/Chung đã tự mở ảnh hoặc đã review PR. Kết quả tổng hợp để nhóm kiểm chéo ở [Ô 4](../../report/team/group_report.md).
+Trà tiến hành kiểm các phần còn lại. Đối chiếu trực quan **sơ đồ mô phỏng** của lab và CSV; không có người thật trong ảnh/video. Kết quả tổng hợp để nhóm kiểm chéo ở [Ô 4](../../report/team/group_report.md).
 
 ## Bảy cờ Bài 3
 

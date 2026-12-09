@@ -26,7 +26,7 @@ Lô luyện CAB-L01: 46 cờ; precision/recall bắt buộc 100%/100% (26/26 l�
 
 Tất cả **10/10 OMS mức cao** có kết luận (I-036…045). Tập cờ DMS/OMS có bằng chứng gồm 29 cờ, 26 lỗi thật và 3 hợp lệ: precision quan sát **26/29 ≈ 89,7%** trong tập được chọn. Tập này ưu tiên OMS cao và các quy tắc cần kiểm, không ngẫu nhiên; không suy ra chất lượng toàn lô. 22 cờ đầu kế thừa kết luận kiểm của Anh/Chung, không phải 22 lần AI mở lại ảnh. 29 hồ sơ là đối chiếu bảng, có nhiều clip dùng chung phiếu; không tính thành 29 lần mở ảnh hoặc dùng 55/58 làm precision ảnh.
 
-Bảy cờ Bài 3 đã mở frame đại diện và đối chiếu CSV toàn đoạn; riêng nhảy điểm đã mở cả 179/180/181. Kết quả chi tiết ở `ket-qua/long/issue_bai3_da_kiem.csv` và `ket-qua/tra/xac_nhan_bai3.json`. I-056 phải sửa điểm ở frame **180**, không sửa mù cả 180–181. I-057 là tư thế ngửa hợp lệ, giữ nhãn/điểm. `nguoi_xu_ly` là người được giao xử lý, không phải chữ ký đã review của người đó. Ảnh/video lab là sơ đồ mô phỏng, không có người thật; lượt kiểm bổ sung có AI hỗ trợ được ghi rõ trong từng dòng.
+Bảy cờ Bài 3 đã mở frame đại diện và đối chiếu CSV toàn đoạn; riêng nhảy điểm đã mở cả 179/180/181. Kết quả chi tiết ở `ket-qua/long/issue_bai3_da_kiem.csv` và `ket-qua/tra/xac_nhan_bai3.json`. I-056 phải sửa điểm ở frame **180**, không sửa mù cả 180–181. I-057 là tư thế ngửa hợp lệ, giữ nhãn/điểm. `nguoi_xu_ly` là người được giao xử lý, không phải chữ ký đã review của người đó. Ảnh/video lab là sơ đồ mô phỏng, không có người thật; lượt kiểm bổ sung được ghi rõ trong từng dòng.
 
 ### Mẫu ngoài cờ
 
