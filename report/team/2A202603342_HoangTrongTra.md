@@ -5,9 +5,11 @@
 - Tên nhóm: P3riod — K5-L2
 - Ngày: 2026-12-09 (GMT+7)
 - Nhánh thực hiện: `feat/tra-hoso`
-- Người kiểm chéo: Hoàng Quốc Chung — đang chờ review
+- Người kiểm chéo: Hoàng Quốc Chung — đã kiểm chéo phần hồ sơ và tái tạo bản tích hợp cd2422d, theo phản hồi Chung do Trà cung cấp
 
 ## Cập nhật sau tích hợp — 2026-12-09
+
+Chung xác nhận đạt TODO-1/2, danh tính nâng cao, TEAM và cả 29 issue hồ sơ I-001…029 sau đối chiếu trực tiếp bảng gốc; đã tái tạo độc lập 52 test, report 71 cờ khớp (0, 0), validator 58 issue đạt. Chung cũng rà Ô 4 và nhất trí Hold. Ghi nhận này không thay review các phần còn lại hoặc xác nhận đã nộp LMS.
 
 Đã nhận bản tích hợp của Long ở ae5c10b gồm cả Anh/Chung/Trà; chạy lại 52 test đạt, CAB-L01 bắt buộc precision/recall 100%/100% (26/26), CAB-B01 71 cờ. Gộp 58 issue có quyết định, đủ 10/10 OMS cao. Bổ sung đối chiếu 7 cờ Bài 3, 5 OMS ngoài cờ và hai đoạn DMS 60 frame bằng AI trên sơ đồ mô phỏng theo yêu cầu Trà; ghi rõ phương pháp, không xác nhận thay người kiểm chéo. Sáu cờ Bài 3 là lỗi thật, một cờ tư thế ngửa hợp lệ. Không có clip DMS hoàn toàn ngoài cờ, nên chưa đánh dấu đạt DoD đó.
 
