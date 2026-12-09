@@ -7,7 +7,13 @@
 - Nhánh thực hiện: `feat/tra-hoso`
 - Người kiểm chéo: Hoàng Quốc Chung — đang chờ review
 
-## Phần việc và bằng chứng
+## Cập nhật sau tích hợp — 2026-12-09
+
+Đã nhận bản tích hợp của Long ở ae5c10b gồm cả Anh/Chung/Trà; chạy lại 52 test đạt, CAB-L01 bắt buộc precision/recall 100%/100% (26/26), CAB-B01 71 cờ. Gộp 58 issue có quyết định, đủ 10/10 OMS cao. Bổ sung đối chiếu 7 cờ Bài 3, 5 OMS ngoài cờ và hai đoạn DMS 60 frame bằng AI trên sơ đồ mô phỏng theo yêu cầu Trà; ghi rõ phương pháp, không xác nhận thay người kiểm chéo. Sáu cờ Bài 3 là lỗi thật, một cờ tư thế ngửa hợp lệ. Không có clip DMS hoàn toàn ngoài cờ, nên chưa đánh dấu đạt DoD đó.
+
+Tổng hợp Ô 4 và đề xuất Hold theo lỗi phiếu/chia tập/phủ/nhãn; bằng chứng và log cuối ở `ket-qua/tra/QC_FINAL.md` và `ket-qua/tra/final/`. Giữ nguyên đầu vào; chưa sửa dữ liệu vận hành, chưa thay nhóm review hoặc nộp LMS. Các số liệu và trạng thái trước tích hợp bên dưới được giữ làm lịch sử phần việc.
+
+## Phần việc và bằng chứng (trước tích hợp)
 
 Hoàn thiện TODO-1, TODO-2 và danh tính nâng cao, tách logic vào `src/hoso_qc.py`
 và nối vào các hàm hiện có của `src/kiem_cabin.py`. Bỏ lời gọi checker thiếu phiếu

@@ -1,0 +1,59 @@
+{
+  "ngay": "2026-12-09 GMT+7",
+  "nen_tich_hop": "ae5c10bb22eec392e0a676bba0b0d232950b90f6",
+  "tests": {
+    "ran": 52,
+    "passed": 52,
+    "log": "tests.txt"
+  },
+  "report_CAB_B01": {
+    "flags": 71,
+    "by_part": {
+      "hoso": 29,
+      "dms": 22,
+      "oms": 20
+    },
+    "by_part_high": {
+      "hoso": 26,
+      "dms": 15,
+      "oms": 10
+    },
+    "regenerated_matches_all_columns_and_multiplicity": true
+  },
+  "issues": {
+    "rows": 58,
+    "decisions": {
+      "loi_that": 55,
+      "hop_le": 3
+    },
+    "four_source_regeneration_matches_all_11_columns": true,
+    "stable_mapping_matches": true,
+    "unreviewed_report_flags": 13,
+    "unreviewed_by_part": {
+      "dms": 9,
+      "oms": 4
+    },
+    "validator_exit_code": 0
+  },
+  "supplemental_evidence": {
+    "png_files_verified": 10,
+    "sha256": {
+      "ket-qua/issue/tra_review/cab_1001_0-59_all_frames.png": "f680344fe9695bf724c64d6e718b4f03f5053f8f24db47be8409d4fdd022e053",
+      "ket-qua/issue/tra_review/cab_1002_270-329_all_frames.png": "76e305a28a592de5bb3fad2a02047b6827a066c35930401ec96751fdcec12d44",
+      "ket-qua/issue/tra_review/xem_cab_1001_f179.png": "460f8cd8da6fe9e550b597c25a3cd2614951f950292150bdb097c005cb4142fd",
+      "ket-qua/issue/tra_review/xem_cab_1001_f180.png": "344f20326764870702666cc84b2a6c1e65ca846b1b61a47e8b4d5a1b0c8df237",
+      "ket-qua/issue/tra_review/xem_cab_1001_f181.png": "94dda30e17bf57ec7af1c10f7f391bfe88b0d64d5c76a5982c1a4923e420f840",
+      "ket-qua/issue/tra_review/xem_oms_1.png": "36bae82065012ca7e048967d3381a6dd2e3a24f6d7654b8e8112792f5f767cca",
+      "ket-qua/issue/tra_review/xem_oms_16.png": "2465531054054e23d048407a9c3a4a256cb86d293c42937e0cbb1ee1da76ac37",
+      "ket-qua/issue/tra_review/xem_oms_29.png": "cf604063a8924ad65094e8c6b113402e441c8c98d7d46268cce5f8c8a7dcbbf1",
+      "ket-qua/issue/tra_review/xem_oms_40.png": "1046396b74b31bbf2a3260d73f9efed21d05f0e00bde072e7510af0d09fedb7e",
+      "ket-qua/issue/tra_review/xem_oms_7.png": "5b85a679fe8a1daaf91f78e4e8382f06373f749e36697c7b38354ace79d3f4f9"
+    }
+  },
+  "input_changes_vs_origin_main": [],
+  "limitations": [
+    "AI-assisted review of simulated diagrams; not member sign-off",
+    "All eight DMS clips have flags; two unflagged segments do not satisfy whole-clip DoD",
+    "No CAB-B01 answer key; no whole-batch precision/recall claim"
+  ]
+}

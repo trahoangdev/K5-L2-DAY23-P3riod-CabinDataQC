@@ -140,7 +140,10 @@ def main():
     finally:
         os.chdir(previous_cwd)
     candidate = OUT / "issue_bai3_cho_kiem.csv"
-    csv_write(candidate, COT_ISSUE, issues)
+    # Bảng này có thể đã được kiểm và chốt sau lần xuất đầu tiên.
+    # Không đưa các quyết định đã xác nhận trở lại cho_kiem_tay khi tái tạo ảnh.
+    if not candidate.exists():
+        csv_write(candidate, COT_ISSUE, issues)
     aggregate = ROOT / "ket-qua/issue_list.csv"
     if not aggregate.exists():
         csv_write(aggregate, COT_ISSUE, issues)

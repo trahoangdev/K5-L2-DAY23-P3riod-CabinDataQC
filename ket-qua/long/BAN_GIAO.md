@@ -1,70 +1,43 @@
 # Bàn giao phần Đỗ Tuấn Long · Day 23
 
-MSSV **2A202604066** · P3riod · K5-L2. Nguồn phân công: [Google Sheets](https://docs.google.com/spreadsheets/d/175pjR4_pfA2YVZNmNlSF5VXEn4z_tfIvVTldtj7v1bA/edit?gid=706319692#gid=706319692).
+MSSV 2A202604066 · P3riod · K5-L2. Cập nhật tổng hợp bởi Trà/Codex ngày 2026-12-09 (GMT+7), trên nền tích hợp ae5c10b. Không thay xác nhận cá nhân Long/Anh/Chung.
 
-## Kết quả hiện tại sau tích hợp
+## Trạng thái hiện tại
 
-Đã tích hợp ba nhánh Chung/Anh/Trà vào **codex/long-dms-bai3**, giữ phần TODO-5/vị trí Bài 3 của Long. Xung đột được giải quyết bằng cách giữ cả hai import và các nguồn issue, không ghi đè đóng góp. Đây là bản tích hợp trên nhánh Long, chưa tự đánh dấu T18 đóng băng hoặc chốt quyết định lô thay Trà/Chung.
+- 52/52 test đạt. CAB-L01: bắt buộc precision/recall 100%/100% (26/26), 40/40 điểm thử; phần cộng precision 50%, recall 100% (5/5).
+- CAB-B01: 71 cờ (hồ sơ 29, DMS 22, OMS 20), mức cao tương ứng 26/15/10.
+- Issue list: **58 dòng, 55 loi_that + 3 hop_le**, đủ 10/10 OMS cao, có ảnh/tọa độ và mã nguồn. Trạng thái 51 dòng trong log cũ của `t23/` là snapshot trước kiểm bổ sung.
+- Bảy cờ Bài 3 đã được AI đối chiếu sơ đồ mô phỏng và CSV theo yêu cầu Trà: 6 lỗi thật, 1 hợp lệ; không ghi thành Long/Anh đã kiểm chéo. Bản chuẩn ở `issue_bai3_da_kiem.csv`; tên cũ `issue_bai3_cho_kiem.csv` giữ tương thích và nay cũng chứa quyết định. Trường người xử lý giữ phân công sửa lỗi, không phải xác nhận người đó đã xem.
+- Ô 4 đã được tổng hợp, quyết định **Hold**; xem [báo cáo nhóm](../../report/team/group_report.md) và [QC cuối](../tra/QC_FINAL.md).
 
-- **52/52 test đạt**, gồm 3 test đứt frame của Anh và 2 test hồi quy validator mới. CAB-L01: phần bắt buộc precision/recall **100% (26/26)**, 40/40 điểm script thử. Phần điểm cộng: precision 50%, recall 100% (5/5), cần đọc log để phân biệt ứng viên với lỗi thật. Không suy ra chỉ số CAB-B01 từ đáp án luyện.
-- `ket-qua/report_CAB-B01.csv`: **71 cờ**, gồm hồ sơ 29, DMS 22, OMS 20; mức cao tương ứng 26/15/10.
-- `ket-qua/issue_list.csv`: **51 dòng** có quyết định từ người phụ trách, **49 loi_that + 2 hop_le**. Đúng 11 cột, khớp report, không trùng cờ, không thiếu ảnh, đủ **10/10 OMS cao**.
-- Bảy cờ Bài 3 của Long vẫn ở `issue_bai3_cho_kiem.csv`; chưa có xác nhận bằng mắt nên không đưa vào số dòng đã xác nhận.
-- Bản sửa báo cáo cá nhân của người dùng được giữ nguyên, không tự ghi đè hoặc đưa vào commit mới.
+## Truy vết và lưu ý sửa
 
-## Mã issue và nguồn
+| Nguồn | Mã chung | Dòng |
+| --- | --- | ---: |
+| Hồ sơ Trà | I-001…029 | 29 |
+| DMS Anh | I-030…035 | 6 |
+| OMS Chung | I-036…051 | 16 |
+| Long Bài 3 — kiểm bổ sung có AI | I-052…058 | 7 |
 
-| Phạm vi | Mã chung | Số dòng | Trạng thái nguồn |
-| --- | --- | ---: | --- |
-| Hồ sơ Trà | I-001..I-029 | 29 | Đối chiếu bảng; ghi chú vẫn chờ Chung kiểm chéo |
-| DMS Anh | I-030..I-035 | 6 | Kết luận kiểm tay của Anh, có ảnh |
-| OMS Chung | I-036..I-051 | 16 | Kết luận kiểm tay của Chung, có 16 crop |
+`t23/doi_ma_issue.csv` giữ mã gốc. I-056 nhảy điểm cần sửa frame **180**, frame 181 trở lại bình thường. I-057 ngửa đầu hợp lệ, giữ nguyên. Chi tiết từng ca ở `../tra/xac_nhan_bai3.json`. I-036…045 bao phủ OMS cao; I-050/I-051 là đối chứng hợp lệ do Chung bàn giao. Bản OMS nhận gốc vẫn ở `../chung/issue_oms_chung_original.csv`, không sửa file nhận gốc.
 
-OMS cao là **I-036..I-045**. Bốn OMS nâng cao lỗi thật là **I-046..I-049**; đối chứng hợp lệ là **I-050** (ảnh 37) và **I-051** (ảnh 10). Trẻ bị sót ở ảnh 36 `ann=237` là **I-048**.
+## T22 và giới hạn
 
-`t23/doi_ma_issue.csv` giữ toàn bộ mã gốc và nguồn để các báo cáo cũ còn tra được. Script gộp chỉ đổi mã, không tự sửa quyết định/hành động. Chạy lại với cùng bảng đổi mã sẽ giữ nguyên mã đã cấp.
+Năm ảnh OMS 1/7/16/29/40 đã được AI kiểm trực quan sơ đồ và CSV, chưa thấy lỗi bổ sung trong phạm vi kiểm. Kết quả và bằng chứng ở `t23/mau_ngoai_co_CAB-B01.csv`; không suy ra tỷ lệ lỗi lọt toàn lô bằng 0%.
 
-`ket-qua/chung/issue_oms_chung_original.csv` giữ nguyên file nhận. Sáu dòng có dấu phẩy chưa được quote đã được chuẩn hóa ở bản riêng `issue_oms_chung.csv`; xem `ket-qua/chung/README.md`. Không sửa file Zalo gốc.
+Cả 8 clip DMS đều có cờ. Hai đoạn cab_1001:0–59 và cab_1002:270–329 đã được đối chiếu đủ 120 frame bằng contact sheet với nhãn eye/mouth/sự kiện; chưa thấy lỗi bổ sung trong phạm vi đó. Đây không phải hai clip không cờ và **không tự đạt DoD gốc**. Xem `../tra/mau_doan_dms_da_kiem.csv`, `../tra/kiem_ngoai_co_dms_toa_do.csv` và ghi chú giới hạn trong Ô 4. Mẫu cũ `mau_ngoai_co.csv` chỉ là lịch sử.
 
-Các CSV nguồn của Anh và Trà lần lượt ở `ket-qua/anh/issue_dms_anh.csv` và `ket-qua/tra/issue_hoso_tra.csv`, lấy từ đúng nhánh bàn giao. Hash nguồn, commit và số đếm ở `t23/kiem_tra_ban_giao.json`.
+## Tái tạo
 
-## T22 và giới hạn kiểm tay
-
-Report tích hợp gắn cờ cả **8/8 clip DMS**, vì thế không còn clip thỏa DoD gốc “clip không bị cờ”. Không tiếp tục dùng cab_1003/cab_1008 làm mẫu ngoài cờ. Lỗi thiếu sự kiện cab_1003:230–277 đã được script bắt, có mã **I-033**; không còn được tính là lỗi lọt của bản hiện tại.
-
-Có 22 ảnh OMS không cờ. Đã chọn có hệ thống 5 ảnh **1/7/16/29/40**, tại các vị trí cách đều trên danh sách tăng dần. Ảnh đã xuất local, bảng kết quả ở `t23/mau_ngoai_co_CAB-B01.csv`, trạng thái **cho_kiem_tay**, số lỗi để trống. Đây không phải mẫu ngẫu nhiên đại diện toàn lô.
-
-Hai đoạn thay thế được đề xuất tại `t23/de_xuat_doan_DMS_khong_co.csv`: cab_1001:0–59 và cab_1002:270–329. Các đoạn không có cờ theo report hiện tại, nhưng clip vẫn có cờ ở chỗ khác; không tự xem là đạt DoD. Nhóm cần thống nhất cách thay thế và người kiểm cần xem toàn đoạn.
-
-**Chưa có kết quả kiểm tay mới hoặc tỷ lệ lỗi lọt. Không điền 0 lỗi/0%.** Theo yêu cầu không đưa ảnh mặt/video vào AI ở bảng phân công và mẫu prompt, trợ lý chỉ phân tích code/bảng/tọa độ và xuất ảnh local. Nguồn xác nhận bằng mắt của 22 issue DMS/OMS là Anh/Chung; không ghi 51 dòng issue là 51 lần mở ảnh. Hồ sơ 29 dòng chỉ đối chiếu bảng và có các clip dùng chung phiếu.
-
-## Trạng thái công việc của Long
-
-| Task | Trạng thái hiện tại |
-| --- | --- |
-| T10, T16 | Code đã xong; 5/5 lỗi trong phạm vi Long trên CAB-L01; chờ Anh kiểm chéo |
-| T21 | 7 cờ/ảnh/crop/tọa độ đã đủ; còn xác nhận bằng mắt và phân biệt lỗi điểm/hộp/tư thế hợp lệ |
-| T22 | Đã chọn lại 5 OMS; chưa kiểm tay; không có DMS ngoài cờ theo DoD gốc |
-| T23 | Gộp 51 dòng và soát đạt; đủ 100% OMS cao; chưa xem là đóng băng toàn bộ hồ sơ trước khi nhóm chốt các phần còn lại |
-| T26 | Báo cáo cá nhân và Ô 5 local có sẵn; người dùng tự xác nhận, tự chấm và nộp LMS |
-
-Kiểm chạy phần Anh: đã đồng bộ commit **a672c7c**, dùng `doan_lien_tiep` tách theo số frame tăng đúng 1 cho TODO-3/4 và MAR, không nối qua frame bị thiếu. Ba test đứt frame và bộ 5 sai/5 đúng trong prompt đều đạt; I-030/I-031 phân biệt sửa điểm do lóa kính với sửa nhãn eye. Chưa xác nhận trình bày phút 55–60 hoặc nghiệm thu quy tắc ngoài dữ liệu hiện tại thay người kiểm chéo.
-
-Validator đã cho phép `vi_tri` trống ở DMS cấp clip. Cờ này vẫn phải khớp report có vị trí trống, không được ghép với cờ có đoạn frame; vị trí OMS/hồ sơ vẫn bắt buộc. Hai test hồi quy xác nhận cả trường hợp chấp nhận và các trường hợp cần từ chối, gồm phát hiện cờ cấp clip trùng.
-
-Đã tái tạo lại CAB-B01 (71 dòng) và CAB-L01 (46 dòng): khớp từng byte với report đang lưu, không thừa/thiếu dòng. Kết quả ở `t23/doi_chieu_tai_tao.json`. 51 issue và đủ 10/10 OMS cao vẫn soát đạt; không sửa dữ liệu hoặc thêm quyết định kiểm tay.
-
-## Tái tạo và chuyển giao
+Sau khi cài dependency theo README, dùng Python của môi trường dự án. Lệnh gộp phải có **cả bốn nguồn**, nếu chỉ dùng ba nguồn cũ sẽ bỏ mất bảy kết luận mới:
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -X utf8 src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
-.\.venv\Scripts\python.exe -X utf8 src/gop_issue.py --source tra=ket-qua/tra/issue_hoso_tra.csv --source anh=ket-qua/anh/issue_dms_anh.csv --source chung=ket-qua/chung/issue_oms_chung.csv
-.\.venv\Scripts\python.exe -X utf8 src/soat_issue.py
+python -X utf8 -m unittest discover -s tests -v
+python -X utf8 src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
+python -X utf8 src/gop_issue.py --source tra=ket-qua/tra/issue_hoso_tra.csv --source anh=ket-qua/anh/issue_dms_anh.csv --source chung=ket-qua/chung/issue_oms_chung.csv --source long_bai3=ket-qua/long/issue_bai3_da_kiem.csv
+python -X utf8 src/soat_issue.py
 ```
 
-Lệnh gộp từ chối nguồn còn chờ kiểm, cờ không khớp, trùng cờ, thiếu ảnh hoặc thiếu OMS cao; không tự sửa quyết định. Log hiện tại ở `t23/kiem_thu_tich_hop.txt`, `t23/cham_CAB-L01.txt`, `t23/soat_issue.txt`.
+Script gộp chỉ đổi mã, không sửa kết luận. `ban_giao_long.py` tái tạo ảnh/report nhưng không ghi đè bảng đã có quyết định về chờ kiểm. Validator chấp nhận vị trí trống riêng với DMS cấp clip và vẫn buộc khớp report cấp clip; OMS/hồ sơ phải có vị trí. Log cuối ở `../tra/final/`; log `t23/` giữ lịch sử tích hợp trước kiểm bổ sung.
 
-`src/ban_giao_long.py` xuất lại bằng chứng Bài 3 và report hiện tại; baseline đọc snapshot phát hành đã lưu, không tính lại từ các hàm hồ sơ đã được Trà thay đổi. Bảng mẫu cũ `mau_ngoai_co.csv` chỉ là lịch sử, dùng bảng `t23/` cho lần bàn giao này.
-
-Chưa tự gửi tin, chưa điền Ô 4 hoặc quyết định lô, chưa cập nhật Google Sheets hoặc nộp LMS. Giữ nguyên dữ liệu `lo/`, `luyen/` và Ô 5 chỉ ở `local/`.
+Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T21 có kết quả bổ sung có AI nhưng còn kiểm chéo người; T22 có giới hạn clip ngoài cờ; T23 gộp và soát 58 dòng. T18/T25/T27 cần nhóm review hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.

@@ -1,24 +1,48 @@
-# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
+# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động CAB-B01
 
-Người lập: ……   Ngày: ……   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người tổng hợp: Hoàng Trọng Trà — 2A202603342, có Codex hỗ trợ. Ngày 2026-12-09 (GMT+7). Guideline: Day21-DMS, Day22-OMS và quy ước Day23 trong repo. Nền tích hợp: `ae5c10bb22eec392e0a676bba0b0d232950b90f6` của nhánh Long, gồm phần Trà/Anh/Chung. Đây là kết luận QC để nhóm review; không thay xác nhận kiểm chéo của thành viên.
 
 ## 1. Máy quét gì
-| Phần | Số mục quét | Số cờ | Cờ mức cao |
-|---|---|---|---|
-| Hồ sơ (manifest, phiếu, chia tập, ma trận) | … dòng | … | … |
-| DMS (frame, sự kiện, Bài 3) | … clip / … frame | … | … |
-| OMS (Bài 1, 2, 4) | … ảnh / … nhãn | … | … |
 
-## 2. Người xem gì
-- Đã mở ảnh/video: … cờ (cách chọn: tất cả cờ OMS mức cao + mẫu các phần còn lại; tổng ít nhất 20 cờ).
-- Trong số đã mở: … lỗi thật, … hợp lệ  ->  precision ước lượng = … %.
-- Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ): … mục, thấy … lỗi -> ước lượng lỗi lọt ≈ …
+| Phần | Phạm vi | Số cờ | Cờ cao |
+| --- | --- | ---: | ---: |
+| Hồ sơ | 354 dòng manifest; phiếu, người, chia tập và 15 ô ma trận | 29 | 26 |
+| DMS | 8 clip, 2.880 frame, 11 sự kiện, 143.695 dòng face points | 22 | 15 |
+| OMS | 40 ảnh, 264 annotation COCO, 1.632 dòng pose | 20 | 10 |
+| Tổng | Report 7 cột do script hiện tại sinh | **71** | **51** |
 
-## 3. Rủi ro đã biết (nói thật phần còn lọt)
-- Loại lỗi script không thấy được: … (ví dụ: box lỏng, nhãn thiếu hẳn, …)
-- Quy tắc còn báo nhầm nhiều: … (vì sao, định sửa thế nào)
+Lô luyện CAB-L01: 46 cờ; precision/recall bắt buộc 100%/100% (26/26 lỗi), 40/40 điểm script thử. Phần cộng: precision 50%, recall 100% (5/5). Có cờ lặp nguyên nhân phiếu nên số cờ không phải số lỗi độc lập. Không có đáp án CAB-B01 để công bố precision/recall toàn lô chấm. Log tái chạy ở `ket-qua/tra/final/`.
 
-## 4. Quyết định lô: Release / Hold / Rework
-- Quyết định: ……
-- Lý do (dẫn mã issue): ……
-- Việc phải xong trước khi gửi khách: ……
+## 2. Phần đã đối chiếu và cách chọn
+
+`ket-qua/issue_list.csv` có **58 dòng: 55 loi_that, 3 hop_le**, gồm 29 hồ sơ, 13 DMS và 16 OMS. Mã nguồn được giữ trong `ket-qua/long/t23/doi_ma_issue.csv`:
+
+| Nguồn | Mã chung | Phương pháp và kết quả |
+| --- | --- | --- |
+| Trà | I-001…029 | Đối chiếu bảng, khóa và cột gốc; 29 lỗi hồ sơ; chờ Chung kiểm chéo |
+| Anh | I-030…035 | 6 cờ DMS có kết luận và bằng chứng do Anh bàn giao; 6 lỗi thật |
+| Chung | I-036…051 | 16 cờ OMS có kết luận và crop do Chung bàn giao; 14 lỗi thật, 2 hợp lệ |
+| Bổ sung Bài 3 | I-052…058 | AI đối chiếu trực quan sơ đồ mô phỏng và CSV theo yêu cầu Trà; 6 lỗi thật, 1 hợp lệ |
+
+Tất cả **10/10 OMS mức cao** có kết luận (I-036…045). Tập cờ DMS/OMS có bằng chứng gồm 29 cờ, 26 lỗi thật và 3 hợp lệ: precision quan sát **26/29 ≈ 89,7%** trong tập được chọn. Tập này ưu tiên OMS cao và các quy tắc cần kiểm, không ngẫu nhiên; không suy ra chất lượng toàn lô. 22 cờ đầu kế thừa kết luận kiểm của Anh/Chung, không phải 22 lần AI mở lại ảnh. 29 hồ sơ là đối chiếu bảng, có nhiều clip dùng chung phiếu; không tính thành 29 lần mở ảnh hoặc dùng 55/58 làm precision ảnh.
+
+Bảy cờ Bài 3 đã mở frame đại diện và đối chiếu CSV toàn đoạn; riêng nhảy điểm đã mở cả 179/180/181. Kết quả chi tiết ở `ket-qua/long/issue_bai3_da_kiem.csv` và `ket-qua/tra/xac_nhan_bai3.json`. I-056 phải sửa điểm ở frame **180**, không sửa mù cả 180–181. I-057 là tư thế ngửa hợp lệ, giữ nhãn/điểm. `nguoi_xu_ly` là người được giao xử lý, không phải chữ ký đã review của người đó. Ảnh/video lab là sơ đồ mô phỏng, không có người thật; lượt kiểm bổ sung có AI hỗ trợ được ghi rõ trong từng dòng.
+
+### Mẫu ngoài cờ
+
+- OMS: chọn có hệ thống 5 ảnh **1/7/16/29/40** cách đều trong 22 ảnh không cờ. Đã đối chiếu sơ đồ, box, ghế, age/can_review, belt, mask và pose; **chưa thấy lỗi bổ sung trong 5 ảnh**. Bằng chứng và phạm vi ở `ket-qua/long/t23/mau_ngoai_co_CAB-B01.csv`. Các ngoại lệ hợp lệ gồm người lớn bế trẻ cùng S3, trẻ `can_review=true` và pose bị che có `UNCERTAIN_SCOPE`. Không diễn giải 0/5 thành tỷ lệ lỗi lọt toàn lô bằng 0%.
+- DMS: **8/8 clip đều có cờ**, nên không có clip thỏa điều kiện gốc “clip không bị cờ”. Đã kiểm bổ sung đủ 60 frame cab_1001:0–59 và 60 frame cab_1002:270–329 qua hai contact sheet có số frame; đối chiếu eye/mouth và khoảng sự kiện, chưa thấy lỗi bổ sung trong phạm vi này. Các lần chớp mắt ngắn phù hợp nhãn và dưới ngưỡng sự kiện; đoạn ngáp bắt đầu 46 khớp event 46–103. Đây là hai đoạn không cờ bên trong clip có cờ, **không thay thế hoặc tự đánh dấu đạt DoD clip ngoài cờ**. Xem `ket-qua/tra/mau_doan_dms_da_kiem.csv` và `kiem_ngoai_co_dms_toa_do.csv`.
+
+## 3. Rủi ro và phần chưa thể kết luận
+
+Script kiểm hình học và tính nhất quán; vẫn có thể lọt box lỏng, người/nhãn thiếu hẳn, nhãn sai nhưng hình học hợp lệ, sự kiện không được các điều kiện hiện tại bao phủ và danh tính ngoài các mẫu đã viết. Tập mô phỏng và mẫu có chủ đích không đại diện ảnh cabin thực tế. Quy tắc thứ tự dọc Bài 3 báo nhầm khi ngửa đầu (I-057); phải xem tư thế. Đồng ghế người lớn bế trẻ, ghế trẻ em có trẻ và can_review của trẻ không tự coi là lỗi.
+
+Còn **13/71 cờ** ngoài tập 58 đã ghi quyết định (9 DMS, 4 OMS); không mặc định chúng là lỗi thật. Mẫu bổ sung DMS chỉ kiểm eye/mouth/sự kiện, không xác nhận toàn bộ 50 điểm mỗi frame. Kết luận CSV toàn đoạn về cấu trúc không tương đương mở từng frame. DoD clip ngoài cờ và kiểm chéo của nhóm vẫn chưa được nghiệm thu; không có xác nhận trình bày trên lớp hoặc nộp LMS.
+
+## 4. Quyết định lô: HOLD
+
+**Hold lô CAB-B01** vì còn các lỗi chặn sử dụng dữ liệu: thiếu phiếu I-003/I-017; phiếu đã rút C021 tại I-004/I-005 và các dòng liên quan; sai người I-007; synthetic trong test I-020…022; rò rỉ người P002 giữa train/test I-023; thiếu phủ ma trận I-024…026 (7/10, 0/10, 8/10); cùng các lỗi DMS/OMS đã xác nhận. Đạt chỉ số lô luyện không đủ căn cứ Release lô chấm.
+
+Trước khi chuyển khách: xử lý phiếu và các clip/nhãn liên quan theo trạng thái đồng ý, ẩn danh tính/metadata, sửa chia tập và bù phủ đúng mục tiêu; sửa các lỗi nhãn DMS/OMS theo bằng chứng, đặc biệt I-052…056/I-058. Giữ nguyên I-057 và hai đối chứng OMS hợp lệ. Chỉ thực hiện xử lý trên bản vận hành riêng; **giữ nguyên `lo/` và `luyen/` của bài**. Hiện mới có đề xuất hành động, chưa tuyên bố dữ liệu đã được sửa.
+
+Sau xử lý cần chạy lại checker, soát issue, kiểm mẫu bổ sung và nghiệm thu phần bị ảnh hưởng. Nhóm kiểm chéo báo cáo/PR, thống nhất cách xử lý giới hạn T22 và chốt hồ sơ nộp. Ô 5 và URL fork do từng thành viên tự nộp trên LMS.
