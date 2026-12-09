@@ -4,7 +4,7 @@ Trà tiến hành kiểm các phần còn lại. Đối chiếu trực quan **s�
 
 ## Cập nhật kiểm chéo của Quốc Anh
 
-Theo phản hồi Dương Quốc Anh do Trà cung cấp: đã kiểm chéo đạt T10/T16, bảng 58 issue, tự mở đủ bảy crop Bài 3 và đối chiếu CSV, xác nhận 6 lỗi thật/1 hợp lệ. I-056 chỉ sửa frame 180, frame 181 trở lại bình thường; I-057 ngửa đầu hợp lệ. Quốc Anh cũng tự mở năm ảnh OMS 1/7/16/29/40 và hai contact sheet DMS cab_1001:0–59, cab_1002:270–329, xác nhận 0 lỗi bổ sung trong phạm vi mẫu, đồng ý cách ghi giới hạn T22 và Hold. Phản hồi không thay thế điều kiện clip hoàn toàn ngoài cờ hoặc nghiệm thu từ Coach. Phương pháp của lượt kiểm ban đầu và bằng chứng dưới đây được giữ để truy vết.
+Theo phản hồi Dương Quốc Anh do Trà cung cấp: đã kiểm chéo đạt T10/T16, bảng 58 issue, tự mở đủ bảy crop Bài 3 và đối chiếu CSV, xác nhận 6 lỗi thật/1 hợp lệ. I-056 chỉ sửa frame 180, frame 181 trở lại bình thường; I-057 ngửa đầu hợp lệ. Quốc Anh cũng tự mở năm ảnh OMS 1/7/16/29/40 và hai contact sheet DMS cab_1001:0–59, cab_1002:270–329, xác nhận 0 lỗi bổ sung trong phạm vi mẫu, đồng ý cách ghi giới hạn T22 và Hold. Sau đó Trà xác nhận Coach đã chấp thuận cách thay thế hai đoạn DMS ở T22; ghi nhận theo chấp thuận này, không đổi đơn vị đoạn thành clip. Phương pháp của lượt kiểm ban đầu và bằng chứng dưới đây được giữ để truy vết.
 
 ## Nhận review DMS của Long
 
@@ -30,7 +30,7 @@ Năm ảnh OMS 1/7/16/29/40 được lấy cách đều trên danh sách 22 ản
 
 Đã mở hai contact sheet chứa đủ **120 frame**: cab_1001:0–59 và cab_1002:270–329, đối chiếu eye/mouth và sự kiện. Không thấy lỗi bổ sung trong phạm vi đó; không xác nhận toàn bộ face points. Xem [bảng đoạn](mau_doan_dms_da_kiem.csv) và [120 dòng dữ kiện](kiem_ngoai_co_dms_toa_do.csv). Contact sheet và năm ảnh OMS, ba frame nhảy điểm ở `ket-qua/issue/tra_review/`.
 
-**Giới hạn T22:** cả 8/8 clip có cờ. Hai đoạn không cờ vẫn thuộc clip có cờ, không tương đương hai clip không cờ theo DoD gốc. Không tự đánh dấu đạt hoặc ghi tỷ lệ lỗi lọt toàn lô bằng 0%.
+**Giới hạn T22:** cả 8/8 clip có cờ. Hai đoạn không cờ vẫn thuộc clip có cờ, không tương đương hai clip không cờ theo DoD gốc. Trà đã xác nhận Coach chấp thuận dùng hai đoạn làm mẫu thay thế, nên ghi nhận T22 đạt theo cách thay thế này; không ghi tỷ lệ lỗi lọt toàn lô bằng 0%.
 
 ## Kiểm tra tái tạo
 

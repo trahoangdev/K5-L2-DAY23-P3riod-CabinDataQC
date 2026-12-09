@@ -9,13 +9,13 @@
 
 ## Cập nhật nhận review Long
 
-Đã nhận ed631ef và bản sửa ddf5b2e: Long review sự kiện/EAR/MAR và prompt AI của Anh, sửa bằng chứng cờ EAR theo từng mắt, thêm năm test biên. Bản tích hợp chạy lại 57/57 test đạt, CAB-L01 bắt buộc 100%/100%, CAB-B01 vẫn 71 cờ; giữ đủ 58 issue và các xác nhận Chung/Anh. Chỉ mô tả EAR thay đổi; không đổi đầu vào. Giới hạn T22 và việc cả nhóm chốt/nộp LMS vẫn cần hoàn tất.
+Đã nhận ed631ef và bản sửa ddf5b2e: Long review sự kiện/EAR/MAR và prompt AI của Anh, sửa bằng chứng cờ EAR theo từng mắt, thêm năm test biên. Bản tích hợp chạy lại 57/57 test đạt, CAB-L01 bắt buộc 100%/100%, CAB-B01 vẫn 71 cờ; giữ đủ 58 issue và các xác nhận Chung/Anh. Chỉ mô tả EAR thay đổi; không đổi đầu vào. Trà xác nhận Coach đã chấp thuận cách thay thế hai đoạn ở T22; giới hạn phạm vi mẫu vẫn giữ. Còn chốt bản trên main và từng người nộp LMS.
 
 ## Cập nhật sau tích hợp — 2026-12-09
 
 Chung xác nhận đạt TODO-1/2, danh tính nâng cao, TEAM và cả 29 issue hồ sơ I-001…029 sau đối chiếu trực tiếp bảng gốc; đã tái tạo độc lập 52 test, report 71 cờ khớp (0, 0), validator 58 issue đạt. Chung cũng rà Ô 4 và nhất trí Hold. Ghi nhận này không thay review các phần còn lại hoặc xác nhận đã nộp LMS.
 
-Đã nhận bản tích hợp của Long ở ae5c10b gồm cả Anh/Chung/Trà; chạy lại 52 test đạt, CAB-L01 bắt buộc precision/recall 100%/100% (26/26), CAB-B01 71 cờ. Gộp 58 issue có quyết định, đủ 10/10 OMS cao. Bổ sung đối chiếu 7 cờ Bài 3, 5 OMS ngoài cờ và hai đoạn DMS 60 frame bằng AI trên sơ đồ mô phỏng theo yêu cầu Trà; ghi rõ phương pháp, không xác nhận thay người kiểm chéo. Sáu cờ Bài 3 là lỗi thật, một cờ tư thế ngửa hợp lệ. Không có clip DMS hoàn toàn ngoài cờ, nên chưa đánh dấu đạt DoD đó.
+Đã nhận bản tích hợp của Long ở ae5c10b gồm cả Anh/Chung/Trà; chạy lại 52 test đạt, CAB-L01 bắt buộc precision/recall 100%/100% (26/26), CAB-B01 71 cờ. Gộp 58 issue có quyết định, đủ 10/10 OMS cao. Bổ sung đối chiếu 7 cờ Bài 3, 5 OMS ngoài cờ và hai đoạn DMS 60 frame bằng AI trên sơ đồ mô phỏng theo yêu cầu Trà; ghi rõ phương pháp, không xác nhận thay người kiểm chéo. Sáu cờ Bài 3 là lỗi thật, một cờ tư thế ngửa hợp lệ. Không có clip DMS hoàn toàn ngoài cờ; sau đó Coach đã chấp thuận cách thay thế hai đoạn theo xác nhận Trà, không coi hai đoạn là hai clip.
 
 Tổng hợp Ô 4 và đề xuất Hold theo lỗi phiếu/chia tập/phủ/nhãn; bằng chứng và log cuối ở `ket-qua/tra/QC_FINAL.md` và `ket-qua/tra/final/`. Giữ nguyên đầu vào; chưa sửa dữ liệu vận hành, chưa thay nhóm review hoặc nộp LMS. Các số liệu và trạng thái trước tích hợp bên dưới được giữ làm lịch sử phần việc.
 
@@ -54,10 +54,8 @@ cho tất cả clip bị ảnh hưởng, nhưng không diễn giải mỗi cờ 
 riêng biệt. Với dữ liệu lab, chỉ đề xuất xử lý trên bản vận hành và giữ nguyên
 đầu vào để Coach tái tạo kết quả.
 
-## Phần còn chờ tích hợp
+## Việc còn lại trước nộp
 
-Nhận TODO-3…7 và phần nâng cao của các bạn, chạy lại grader, xuất report cuối,
-rà lại issue và số liệu Ô 4. Chung kiểm chéo phần hồ sơ; cả nhóm chốt quyết định
-lô. Báo cáo nhóm, hồ sơ AI chung và nộp LMS chưa được xác nhận hoàn thành.
+Code TODO-1…7, phần nâng cao, report, issue list và hồ sơ AI đã được tích hợp. Chung đã kiểm chéo hồ sơ; Quốc Anh đã kiểm chéo Bài 3 và mẫu; Long đã bàn giao review code/prompt của Anh. Cách thay thế T22 đã được Coach chấp thuận theo xác nhận Trà. Còn nhóm chốt hồ sơ, merge bản cuối vào main, cập nhật trạng thái phân công theo bằng chứng và xác nhận nộp LMS của từng thành viên.
 Ô 5 tại `local/tu_cham_2A202603342.csv` là dự thảo để chủ tài khoản tự kiểm và
 nộp riêng; chưa tự đánh giá các buổi trước khi thiếu bằng chứng cá nhân.

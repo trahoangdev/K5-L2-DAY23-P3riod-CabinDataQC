@@ -6,7 +6,7 @@ Theo phản hồi kiểm chéo của Chung do Trà cung cấp, Chung đã tái t
 
 Theo phản hồi của Dương Quốc Anh — 2A202603286 do Trà cung cấp, Quốc Anh đã kiểm chéo đạt logic Bài 3 (T10/T16), bảng 58 issue và bảy cờ I-052…058 sau khi tự mở đủ bảy crop, đối chiếu CSV; xác nhận 6 lỗi thật/1 hợp lệ và chỉ sửa frame 180 ở I-056. Quốc Anh báo 52/52 test đạt, CAB-L01 40/40 điểm thử bắt buộc và bắt đủ 5/5 lỗi điểm cộng (không phải xác nhận điểm cộng cuối cùng của Coach). Quốc Anh cũng đã tự mở lại năm ảnh OMS và hai contact sheet DMS, xác nhận không thấy lỗi bổ sung trong phạm vi mẫu, đồng ý cách ghi giới hạn T22 và quyết định Hold. Đã nhận bàn giao Long kiểm chéo sự kiện/EAR/MAR và prompt AI tại ed631ef; xem cập nhật tích hợp bên dưới.
 
-Nhận thêm hai commit Long `ddf5b2e`/`ed631ef`: review DMS và prompt AI của Anh, sửa bằng chứng EAR để giữ riêng số liệu mỗi mắt, thêm 5 test biên. Bản tích hợp hiện đạt **57/57 test**; vẫn 71 cờ CAB-B01 và 58 issue, chỉ thay mô tả `chi_tiet` của hai cờ EAR CAB-B01 (một cờ EAR CAB-L01). Phần bàn giao Long còn số 51/chờ kiểm là snapshot trước các xác nhận Chung/Anh; bản hiện tại giữ đủ 58 issue và kết quả kiểm chéo. Không sửa dữ liệu đầu vào. T22 vẫn chưa có chấp thuận thay thế từ Coach; việc chốt chung và nộp LMS chưa được xác nhận.
+Nhận thêm hai commit Long `ddf5b2e`/`ed631ef`: review DMS và prompt AI của Anh, sửa bằng chứng EAR để giữ riêng số liệu mỗi mắt, thêm 5 test biên. Bản tích hợp hiện đạt **57/57 test**; vẫn 71 cờ CAB-B01 và 58 issue, chỉ thay mô tả `chi_tiet` của hai cờ EAR CAB-B01 (một cờ EAR CAB-L01). Phần bàn giao Long còn số 51/chờ kiểm là snapshot trước các xác nhận Chung/Anh; bản hiện tại giữ đủ 58 issue và kết quả kiểm chéo. Không sửa dữ liệu đầu vào. Trà đã xác nhận trong chat rằng Coach chấp thuận dùng hai đoạn DMS đã kiểm làm mẫu thay thế ở T22. Đây là chấp thuận cách thay thế, không đổi hai đoạn thành hai clip hoàn toàn ngoài cờ. URL fork và Ô 5 hiện chưa nộp theo thông tin Trà cung cấp.
 
 ## 1. Máy quét gì
 
@@ -36,10 +36,10 @@ Bảy cờ Bài 3 đã mở frame đại diện và đối chiếu CSV toàn đo
 
 ### Mẫu ngoài cờ
 
-Quốc Anh đã tự mở lại đầy đủ các mẫu dưới đây và xác nhận kết quả theo phản hồi do Trà cung cấp. Đây là kiểm chéo phần mẫu đã chọn; không đồng nghĩa nghiệm thu yêu cầu clip hoàn toàn ngoài cờ hoặc có chấp thuận thay thế từ Coach.
+Quốc Anh đã tự mở lại đầy đủ các mẫu dưới đây và xác nhận kết quả theo phản hồi do Trà cung cấp. Đây là kiểm chéo phần mẫu đã chọn. Sau đó Trà xác nhận Coach đã chấp thuận cách thay thế hai đoạn DMS; T22 được ghi nhận hoàn thành theo cách thay thế đã chấp thuận, vẫn giữ đơn vị hai đoạn/120 frame và giới hạn phạm vi mẫu.
 
 - OMS: chọn có hệ thống 5 ảnh **1/7/16/29/40** cách đều trong 22 ảnh không cờ. Đã đối chiếu sơ đồ, box, ghế, age/can_review, belt, mask và pose; **chưa thấy lỗi bổ sung trong 5 ảnh**. Bằng chứng và phạm vi ở `ket-qua/long/t23/mau_ngoai_co_CAB-B01.csv`. Các ngoại lệ hợp lệ gồm người lớn bế trẻ cùng S3, trẻ `can_review=true` và pose bị che có `UNCERTAIN_SCOPE`. Không diễn giải 0/5 thành tỷ lệ lỗi lọt toàn lô bằng 0%.
-- DMS: **8/8 clip đều có cờ**, nên không có clip thỏa điều kiện gốc “clip không bị cờ”. Đã kiểm bổ sung đủ 60 frame cab_1001:0–59 và 60 frame cab_1002:270–329 qua hai contact sheet có số frame; đối chiếu eye/mouth và khoảng sự kiện, chưa thấy lỗi bổ sung trong phạm vi này. Các lần chớp mắt ngắn phù hợp nhãn và dưới ngưỡng sự kiện; đoạn ngáp bắt đầu 46 khớp event 46–103. Đây là hai đoạn không cờ bên trong clip có cờ, **không thay thế hoặc tự đánh dấu đạt DoD clip ngoài cờ**. Xem `ket-qua/tra/mau_doan_dms_da_kiem.csv` và `kiem_ngoai_co_dms_toa_do.csv`.
+- DMS: **8/8 clip đều có cờ**, nên không có clip thỏa điều kiện gốc “clip không bị cờ”. Đã kiểm bổ sung đủ 60 frame cab_1001:0–59 và 60 frame cab_1002:270–329 qua hai contact sheet có số frame; đối chiếu eye/mouth và khoảng sự kiện, chưa thấy lỗi bổ sung trong phạm vi này. Các lần chớp mắt ngắn phù hợp nhãn và dưới ngưỡng sự kiện; đoạn ngáp bắt đầu 46 khớp event 46–103. Đây là hai đoạn không cờ bên trong clip có cờ, **không phải hai clip ngoài cờ; được dùng làm mẫu thay thế theo chấp thuận Coach do Trà xác nhận**. Xem `ket-qua/tra/mau_doan_dms_da_kiem.csv` và `kiem_ngoai_co_dms_toa_do.csv`.
 
 ## 3. Rủi ro và phần chưa thể kết luận
 
@@ -47,7 +47,7 @@ Script kiểm hình học và tính nhất quán; vẫn có thể lọt box lỏ
 
 Quy tắc OMS báo nhầm nhiều là `ghe_tre_khong_tre`: 5 cờ trên CAB-B01, theo đối chiếu của Chung gồm 4 ghế trẻ em trống hợp lệ ở ảnh **10, 18, 37, 39** (I-051 ở ảnh 10 và I-050 ở ảnh 37 là hai đối chứng đã ghi trong issue list), và 1 lỗi sót nhãn trẻ thật ở ảnh **36, I-048**. Script không đọc pixel nên không phân biệt được ghế trống với trẻ bị thiếu box; giữ mức `thap` và kiểm trực quan qua ảnh, không xóa cờ chỉ vì đa số là hợp lệ. Ảnh 18/39 được ghi nhận theo phản hồi của Chung, chưa thêm thành dòng issue mới; số issue vẫn là 58.
 
-Còn **13/71 cờ** ngoài tập 58 dòng trong issue list (9 DMS, 4 OMS); không mặc định chúng là lỗi thật. Trong đó, hai cờ ảnh 18/39 đã được Chung xác nhận hợp lệ như nêu trên nhưng chưa có dòng riêng trong issue list. Mẫu bổ sung DMS chỉ kiểm eye/mouth/sự kiện, không xác nhận toàn bộ 50 điểm mỗi frame. Kết luận CSV toàn đoạn về cấu trúc không tương đương mở từng frame. DoD clip ngoài cờ và các phần kiểm chéo còn lại vẫn chưa được nghiệm thu; chưa có xác nhận trình bày trên lớp hoặc đã nộp LMS.
+Còn **13/71 cờ** ngoài tập 58 dòng trong issue list (9 DMS, 4 OMS); không mặc định chúng là lỗi thật. Trong đó, hai cờ ảnh 18/39 đã được Chung xác nhận hợp lệ như nêu trên nhưng chưa có dòng riêng trong issue list. Mẫu bổ sung DMS chỉ kiểm eye/mouth/sự kiện, không xác nhận toàn bộ 50 điểm mỗi frame. Kết luận CSV toàn đoạn về cấu trúc không tương đương mở từng frame. Điều kiện gốc clip hoàn toàn ngoài cờ không có mẫu phù hợp; Coach đã chấp thuận cách thay thế bằng hai đoạn theo xác nhận của Trà. Các phản hồi kiểm chéo đã được ghi nhận; chưa có bằng chứng xác nhận trình bày trên lớp, họp chốt đủ bốn người hoặc nộp LMS.
 
 ## 4. Quyết định lô: HOLD
 
@@ -57,4 +57,4 @@ Các lỗi nhãn DMS cần xử lý gồm **I-030…035, I-052…056 và I-058**
 
 Trước khi chuyển khách: xử lý phiếu và các clip/nhãn liên quan theo trạng thái đồng ý, ẩn danh tính/metadata, sửa chia tập và bù phủ đúng mục tiêu; sửa các lỗi nhãn DMS/OMS theo bằng chứng, đặc biệt I-052…056/I-058. Giữ nguyên I-057 và hai đối chứng OMS hợp lệ. Chỉ thực hiện xử lý trên bản vận hành riêng; **giữ nguyên `lo/` và `luyen/` của bài**. Hiện mới có đề xuất hành động, chưa tuyên bố dữ liệu đã được sửa.
 
-Sau xử lý cần chạy lại checker, soát issue, kiểm mẫu bổ sung và nghiệm thu phần bị ảnh hưởng. Nhóm kiểm chéo báo cáo/PR, thống nhất cách xử lý giới hạn T22 và chốt hồ sơ nộp. Ô 5 và URL fork do từng thành viên tự nộp trên LMS.
+Sau xử lý cần chạy lại checker, soát issue, kiểm mẫu bổ sung và nghiệm thu phần bị ảnh hưởng. Các kết quả kiểm chéo và cách thay thế T22 đã được ghi nhận. Nhóm rà bản cuối, chốt hồ sơ và đưa bản đã kiểm vào main trước khi nộp URL fork. Ô 5 và URL fork do từng thành viên tự nộp trên LMS.

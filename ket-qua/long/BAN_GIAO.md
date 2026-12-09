@@ -29,11 +29,11 @@ MSSV 2A202604066 · P3riod · K5-L2. Cập nhật tổng hợp bởi Trà/Codex 
 
 ## T22 và giới hạn
 
-Quốc Anh đã tự mở lại cả năm ảnh OMS và hai contact sheet DMS dưới đây, xác nhận khớp và không thấy lỗi bổ sung trong phạm vi mẫu, đồng ý giữ giới hạn T22 và Hold (theo phản hồi do Trà cung cấp). Đây là kiểm chéo mẫu, chưa có chấp thuận của Coach thay thế DoD clip ngoài cờ.
+Quốc Anh đã tự mở lại cả năm ảnh OMS và hai contact sheet DMS dưới đây, xác nhận khớp và không thấy lỗi bổ sung trong phạm vi mẫu, đồng ý giữ giới hạn T22 và Hold (theo phản hồi do Trà cung cấp). Sau đó Trà xác nhận Coach đã chấp thuận cách thay thế bằng hai đoạn DMS này; ghi nhận T22 theo cách thay thế đã chấp thuận, không gọi chúng là hai clip ngoài cờ.
 
 Năm ảnh OMS 1/7/16/29/40 đã được AI kiểm trực quan sơ đồ và CSV, chưa thấy lỗi bổ sung trong phạm vi kiểm. Kết quả và bằng chứng ở `t23/mau_ngoai_co_CAB-B01.csv`; không suy ra tỷ lệ lỗi lọt toàn lô bằng 0%.
 
-Cả 8 clip DMS đều có cờ. Hai đoạn cab_1001:0–59 và cab_1002:270–329 đã được đối chiếu đủ 120 frame bằng contact sheet với nhãn eye/mouth/sự kiện; chưa thấy lỗi bổ sung trong phạm vi đó. Đây không phải hai clip không cờ và **không tự đạt DoD gốc**. Xem `../tra/mau_doan_dms_da_kiem.csv`, `../tra/kiem_ngoai_co_dms_toa_do.csv` và ghi chú giới hạn trong Ô 4. Mẫu cũ `mau_ngoai_co.csv` chỉ là lịch sử.
+Cả 8 clip DMS đều có cờ. Hai đoạn cab_1001:0–59 và cab_1002:270–329 đã được đối chiếu đủ 120 frame bằng contact sheet với nhãn eye/mouth/sự kiện; chưa thấy lỗi bổ sung trong phạm vi đó. Đây không phải hai clip không cờ và **không đạt điều kiện gốc về clip hoàn toàn ngoài cờ, nhưng Coach đã chấp thuận cách thay thế theo xác nhận Trà**. Xem `../tra/mau_doan_dms_da_kiem.csv`, `../tra/kiem_ngoai_co_dms_toa_do.csv` và ghi chú giới hạn trong Ô 4. Mẫu cũ `mau_ngoai_co.csv` chỉ là lịch sử.
 
 ## Tái tạo
 
@@ -48,4 +48,4 @@ python -X utf8 src/soat_issue.py
 
 Script gộp chỉ đổi mã, không sửa kết luận. `ban_giao_long.py` tái tạo ảnh/report nhưng không ghi đè bảng đã có quyết định về chờ kiểm. Validator chấp nhận vị trí trống riêng với DMS cấp clip và vẫn buộc khớp report cấp clip; OMS/hồ sơ phải có vị trí. Log cuối ở `../tra/final/`; log `t23/` giữ lịch sử tích hợp trước kiểm bổ sung.
 
-Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T10/T16/T21 và bảng 58 issue T23 đã được Quốc Anh kiểm chéo theo phản hồi; mẫu T22 đã kiểm chéo nhưng còn giới hạn clip ngoài cờ. Đã nhận phần Long review DMS sự kiện/EAR/MAR và prompt AI của Anh, kèm bản sửa/test và log trên ed631ef. T18/T25/T27 cần nhóm chốt hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.
+Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T10/T16/T21 và bảng 58 issue T23 đã được Quốc Anh kiểm chéo theo phản hồi; mẫu T22 đã kiểm chéo và cách thay thế hai đoạn đã được Coach chấp thuận theo xác nhận Trà, vẫn giữ giới hạn phạm vi mẫu. Đã nhận phần Long review DMS sự kiện/EAR/MAR và prompt AI của Anh, kèm bản sửa/test và log trên ed631ef. T18/T25/T27 cần nhóm chốt hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.

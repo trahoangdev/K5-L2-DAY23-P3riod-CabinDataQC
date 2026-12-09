@@ -1,0 +1,163 @@
+{
+  "ngay": "2026-12-09 GMT+7",
+  "checked_runtime_commit": "f62289e4e4c227be9b588ec3ed2bdeac5339998c",
+  "source_sha256": {
+    "src/ban_giao_long.py": "58595905214112c2a58fe8731a35b3ad9dcd40b2c25f7c701c760a3f60e6f0f8",
+    "src/cabin_chuan.py": "9af7ffc8af0be9487b952ff454519e46551df4576305c15bebcf64345756df83",
+    "src/cham_report.py": "21d44998bd3e37c41d5cfc46710d6105964da8493a8883709e8279b39f089a17",
+    "src/gop_issue.py": "f0ecf5f18108421b94443097f79f66bacb3aaafe7b58ca0eafff50907d1449f7",
+    "src/hoso_qc.py": "8683158cccf16bcff802c5376eb8d050c2bf3ff040829b22f77c77edfcf2f466",
+    "src/kiem_cabin.py": "f7c4892a2e5e0184681a8d2f75b6a399da37d6226ac75cf4e14660d315a33d00",
+    "src/qc_bai3.py": "e17403201b38bc238f0704c563d0d5030c9ecabbd5b636cf729ec82c7fb51589",
+    "src/soat_issue.py": "6786aea1389799cb9b33101c845b332f8ebf720565864b8af241d0a9ed5f1e9f",
+    "src/xem.py": "493a76189b9317935cad44ba34e76bd59a560cdd5591f57a52c62747d6cd69b6"
+  },
+  "required_tracked_files": [
+    "TEAM.md",
+    "src/kiem_cabin.py",
+    "src/cabin_chuan.py",
+    "ket-qua/report_CAB-B01.csv",
+    "ket-qua/issue_list.csv",
+    "ket-qua/prompt_ai.md",
+    "report/team/group_report.md",
+    "report/team/2A202603342_HoangTrongTra.md",
+    "report/team/2A202603286_DuongQuocAnh.md",
+    "report/team/2A202604066_DoTuanLong.md",
+    "report/team/2A202604039_HoangQuocChung.md"
+  ],
+  "tests": {
+    "passed": 57,
+    "total": 57
+  },
+  "report": {
+    "rows": 71,
+    "columns": 7,
+    "by_part": {
+      "hoso": 29,
+      "dms": 22,
+      "oms": 20
+    },
+    "high_by_part": {
+      "hoso": 26,
+      "dms": 15,
+      "oms": 10
+    },
+    "reproduced_matches_all_columns_and_multiplicity": true
+  },
+  "training": {
+    "flags": 46,
+    "required_precision": 1.0,
+    "required_recall": 1.0,
+    "matched": 26,
+    "total": 26,
+    "trial_score": 40,
+    "optional_precision": 0.5,
+    "optional_recall": 1.0
+  },
+  "issues": {
+    "rows": 58,
+    "columns": 11,
+    "decisions": {
+      "loi_that": 55,
+      "hop_le": 3
+    },
+    "high_oms_covered": 10,
+    "media_paths_verified": 29,
+    "hoso_rows_checked": 29,
+    "hoso_csv_line_anchors_verified": 43,
+    "four_source_merge_matches": true,
+    "stable_mapping_matches": true,
+    "hoso_evidence_named_columns_verified": 40
+  },
+  "viewers": [
+    {
+      "file": "xem_cab_9002_ear.png",
+      "size": [
+        1430,
+        770
+      ]
+    },
+    {
+      "file": "xem_cab_9002_f85.png",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "xem_oms_9.png",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "pip_check": "passed"
+  },
+  "inputs_unchanged_vs_release": true,
+  "private_self_assessments_tracked_or_in_git_history": false,
+  "code_lab_specific_literals_or_answer_refs_outside_docstrings": [],
+  "personal_reports": {
+    "files": 4,
+    "required_sections_present": true,
+    "broken_literal_evidence_paths": [],
+    "owner_signoff_and_lms_not_verified": true
+  },
+  "sampling": {
+    "unflagged_oms_available": 22,
+    "oms_samples": 5,
+    "oms_observed_additional_errors": 0,
+    "dms_unflagged_whole_clips": 0,
+    "dms_supplemental_segments": 2,
+    "dms_supplemental_frames": 120,
+    "whole_clip_DoD_satisfied": false,
+    "coach_acceptance_received": true,
+    "approved_alternative_satisfied": true,
+    "coach_acceptance_source": "Trà xác nhận trong chat: Coach đã chấp thuận cách thay thế; không có trích dẫn văn bản Coach được cung cấp"
+  },
+  "github": {
+    "repo": {
+      "defaultBranchRef": {
+        "name": "main"
+      },
+      "isFork": true,
+      "isPrivate": false,
+      "nameWithOwner": "trahoangdev/K5-L2-DAY23-P3riod-CabinDataQC",
+      "parent": {
+        "id": "R_kgDOWLTsQQ",
+        "name": "K5-L23-Day23-Cabin-Data-QC",
+        "owner": {
+          "id": "O_kgDOEDYcwg",
+          "login": "VinUni-AI20k"
+        }
+      },
+      "url": "https://github.com/trahoangdev/K5-L2-DAY23-P3riod-CabinDataQC"
+    },
+    "pr": {
+      "baseRefOid": "5a1bdeeed38d3699a0165cb55916ce466d57d208",
+      "headRefOid": "f62289e4e4c227be9b588ec3ed2bdeac5339998c",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "state": "OPEN",
+      "url": "https://github.com/trahoangdev/K5-L2-DAY23-P3riod-CabinDataQC/pull/1"
+    }
+  },
+  "external_requirements_pending": [
+    "final group signoff and main merge",
+    "4 personal URL submissions and 4 private self-assessment submissions on LMS",
+    "Google Sheets statuses reconciliation; no edits requested"
+  ],
+  "methodology_note": "Original AI-assisted visual review of simulated diagrams remains disclosed; subsequent Quoc Anh human review recorded from user-supplied feedback. Do not equate this with unconditional compliance with the plan rule allowing schema/code/coordinates only.",
+  "lms_submission_status": "Trà xác nhận URL và Ô 5 chưa nộp, đang chờ Trà review",
+  "github_snapshot_note": "Read before audit documentation commit; main/PR state must be checked again at handoff",
+  "corrections": [
+    "I-020..I-022 evidence: source in manifest.csv; split in chia_tap.csv; verdicts/IDs unchanged",
+    "Personal reports: source issue aliases, frame helper, current test counts, OMS flags vs root causes, completed cross-review statuses",
+    "T22 Coach-approved alternative recorded from Tra confirmation; LMS not submitted"
+  ]
+}

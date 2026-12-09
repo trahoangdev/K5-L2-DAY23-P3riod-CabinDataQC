@@ -41,12 +41,18 @@
     "four_source_regeneration_matches_all_11_columns": true,
     "stable_mapping_matches": true,
     "validator_exit_code": 0,
-    "all_58_rows_unchanged_since_e954719": true,
+    "all_58_rows_unchanged_since_e954719": false,
     "flags_without_issue_rows": 13,
     "flags_without_issue_rows_by_part": {
       "dms": 9,
       "oms": 4
-    }
+    },
+    "audit_evidence_only_updates": [
+      "I-020",
+      "I-021",
+      "I-022"
+    ],
+    "ids_and_verdicts_unchanged": true
   },
   "supplemental_evidence": {
     "png_files_verified": 10,
@@ -71,5 +77,10 @@
   ],
   "nhanh_tra_truoc_tich_hop": "e954719315df38e668eba458124fd62a63173bfa",
   "cap_nhat_nhanh_Long": "ed631ef139162c991b538d6f68d463568b3b0c85",
-  "snapshot_long_review_issue_count": 51
+  "snapshot_long_review_issue_count": 51,
+  "coach_accepted_T22_alternative": {
+    "accepted": true,
+    "source": "Trà xác nhận trong chat",
+    "units": "2 đoạn DMS, 120 frame; không phải 2 clip hoàn toàn ngoài cờ"
+  }
 }

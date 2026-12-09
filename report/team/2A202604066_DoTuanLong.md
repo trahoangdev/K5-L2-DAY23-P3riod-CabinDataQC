@@ -1,4 +1,4 @@
-> Ghi chú tích hợp của Trà: giữ nguyên báo cáo Long bàn giao tại ed631ef; số 51 issue và trạng thái chờ Anh dưới đây phản ánh thời điểm trên nhánh Long. Sau khi tích hợp phản hồi Quốc Anh, bản chung có 58 issue, bảy cờ Bài 3 và năm OMS/hai đoạn DMS đã được kiểm chéo; giới hạn T22 vẫn giữ. Xem [Ô 4](group_report.md) và [bàn giao Long](../../ket-qua/long/BAN_GIAO.md). Chủ báo cáo tự xác nhận nội dung và Ô 5 trước nộp.
+> Ghi chú tổng hợp của Trà: đồng bộ trạng thái với bản tích hợp f62289e và phản hồi kiểm chéo Quốc Anh do Trà cung cấp; giữ phần việc và bài học của Long. Chủ báo cáo tự xác nhận nội dung và Ô 5 trước nộp.
 
 # Báo cáo cá nhân · Day 23
 
@@ -15,21 +15,21 @@ Kiểm tra Point ID trùng theo group, thiếu toàn bộ skeleton, Occluded+Out
 
 Bộ test hiện có 57 ca pass. Riêng phần Long trên CAB-L01 có 5 cờ khớp 5 lỗi trong phạm vi phân công (3 cấu trúc, 2 vị trí), không cờ nhầm ca kính/khẩu trang. Bản tích hợp đạt precision/recall bắt buộc 100% (26/26), 40/40 điểm script thử; không suy ra điểm CAB-B01 từ đáp án luyện. Bằng chứng: `ket-qua/long/cham_Long_CAB-L01.txt`, `ket-qua/long/review/tests.txt`, `ket-qua/long/review/grader_CAB-L01.txt` và `tests/test_bai3.py`.
 
-Đã tạo report riêng CAB-B01 với 7 cờ Bài 3, ảnh/crop và tọa độ; bảy dòng này vẫn ở `ket-qua/long/issue_bai3_cho_kiem.csv`, chờ kiểm tay cùng Anh. Issue list chung có 51 dòng từ Trà/Anh/Chung, 49 `loi_that` và 2 `hop_le`, đủ 10/10 OMS cao, khớp report 71 cờ và đúng đường dẫn ảnh. Có `src/soat_issue.py` và `src/gop_issue.py` để kiểm cấu trúc, độ phủ và truy vết mã gốc.
+Đã tạo report riêng CAB-B01 với 7 cờ Bài 3, ảnh/crop và tọa độ; bảy dòng đã được Quốc Anh tự mở crop và đối chiếu CSV, xác nhận 6 lỗi thật/1 hợp lệ; lưu ở `ket-qua/long/issue_bai3_da_kiem.csv` và bản tên cũ tương thích. Issue list chung có 58 dòng từ bốn nguồn, 55 `loi_that` và 3 `hop_le`, đủ 10/10 OMS cao, khớp report 71 cờ và đúng đường dẫn ảnh. Có `src/soat_issue.py` và `src/gop_issue.py` để kiểm cấu trúc, độ phủ và truy vết mã gốc.
 
-T22 có 5 mẫu OMS không cờ (1/7/16/29/40), còn chờ kiểm tay. Sau tích hợp, 8/8 clip DMS đều có cờ; hai đoạn đã xem không tương đương hai clip hoàn toàn ngoài cờ, cần hỏi Coach cách nghiệm thu và chưa đánh dấu T22 đạt. Phát hiện cab_1003:230–277 đã được TODO-3 bắt, có mã I-033, không còn là lỗi lọt của bản hiện tại. Chưa có tỷ lệ lỗi lọt được nghiệm thu.
+T22 có 5 mẫu OMS không cờ (1/7/16/29/40) và hai contact sheet DMS đã được Quốc Anh tự mở lại, xác nhận 0 lỗi bổ sung trong phạm vi mẫu theo phản hồi do Trà cung cấp. Sau tích hợp, 8/8 clip DMS đều có cờ; hai đoạn đã xem không tương đương hai clip hoàn toàn ngoài cờ; Trà xác nhận Coach đã chấp thuận dùng hai đoạn này làm mẫu thay thế, nên T22 được ghi nhận theo cách thay thế đó. Phát hiện cab_1003:230–277 đã được TODO-3 bắt, có mã I-033, không còn là lỗi lọt của bản hiện tại. Chưa có tỷ lệ lỗi lọt được nghiệm thu.
 
 Đã review phần sự kiện/EAR/MAR và `ket-qua/prompt_ai.md`, xác nhận ba test đứt frame của Anh đạt. Lần review bổ sung sửa phần mô tả cờ EAR gộp hai mắt: giữ đúng baseline, ngưỡng, EAR trung bình và đoạn frame của từng mắt, không thay điều kiện phát hiện. Test tái hiện lỗi đã thất bại trước khi sửa và đạt sau khi sửa; bổ sung kiểm các biên 50%, 16 frame, 45% EAR và 10 frame MAR trong `tests/test_review_dms.py`.
 
 ## Điều rút ra
 
-Một cờ có thể đúng về hình học nhưng cần sửa ở chỗ khác: điểm ngoài hộp mặt chưa cho biết sai điểm hay sai hộp. LONG-006 (cab_1006:122–188) vi phạm thứ tự dọc trong khi head=up ở cả đoạn, nên cần người mở ảnh xác nhận tư thế ngửa trước khi quyết định sửa.
+Một cờ có thể đúng về hình học nhưng cần sửa ở chỗ khác: điểm ngoài hộp mặt chưa cho biết sai điểm hay sai hộp. LONG-006 (cab_1006:122–188) vi phạm thứ tự dọc trong khi head=up ở cả đoạn, đã được Quốc Anh mở ảnh và xác nhận tư thế ngửa hợp lệ (I-057), nên giữ nguyên thay vì ép sửa điểm.
 
 Outside hợp lệ do khẩu trang khác với thiếu dòng của cả skeleton. Cũng cần phân biệt chuyển động tâm do đổi tập điểm Visible với dịch thật: chỉ so các Point ID Visible chung của hai frame kề nhau.
 
 ## Việc cần hoàn tất trước khi nộp
 
-Long cần tự xác nhận báo cáo này và cùng Dương Quốc Anh chốt quyết định cho 7 cờ Bài 3 và 5 mẫu OMS. T23 đã soát đạt về cấu trúc/độ phủ, nhưng chưa xem là đóng băng hồ sơ trước khi chốt T21/T22 và Ô 4 cùng nhóm. Giữ T22 chưa đạt đến khi có hướng dẫn nghiệm thu của Coach; không tự coi hai đoạn đã xem là hai clip ngoài cờ. Phần review code và prompt của Anh đã thực hiện, các kết luận kiểm tay vẫn cần người xem xác nhận.
+Long cần tự xác nhận báo cáo này. Quốc Anh đã kiểm chéo bảy cờ Bài 3, các mẫu bổ sung và bảng 58 issue; T23 soát đạt cấu trúc/độ phủ. Nhóm còn cần chốt hồ sơ cuối, giới hạn T22 và bản trên main. Ghi nhận T22 theo cách thay thế Coach đã chấp thuận, theo xác nhận của Trà; không coi hai đoạn đã xem là hai clip ngoài cờ. Phần review code và prompt của Anh đã thực hiện, các kết luận kiểm tay Quốc Anh được ghi nhận từ phản hồi do Trà cung cấp, không suy ra đã nộp LMS.
 
 Ô 5 ở `local/tu_cham_2A202604066.csv` còn để trống điểm tự chấm vì phải do cá nhân đánh giá, đặc biệt các buổi trước chưa có minh chứng trong repo. Tệp này bị Git bỏ qua; Long tự điền và nộp riêng lên LMS. Chưa thực hiện nộp LMS.
 
