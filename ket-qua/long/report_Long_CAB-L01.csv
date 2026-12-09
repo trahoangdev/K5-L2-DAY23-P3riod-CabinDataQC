@@ -1,0 +1,6 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+dms,cab_9002,160-190,dao_trai_phai,cao,Bài 3,group=F1: x(mattrai) >= x(matphai); x(longmaytrai) >= x(longmayphai); trái/phải theo ẢNH
+dms,cab_9003,300-310,occ_va_out,cao,Bài 3,group=F1: Point ID [33] vừa Occluded vừa Outside
+dms,cab_9003,40-49,trung_point_id,cao,Bài 3,group=F1: Point ID lặp [20]
+dms,cab_9001,150-151,nhay_diem,tb,Bài 3,group=F1: skeleton mattrai dịch >10% rộng mặt so với frame trước
+dms,cab_9004,260-260,diem_ngoai_hop,tb,Bài 3,"group=F1: Point ID [12] có tọa độ, không Outside, nằm ngoài hộp mặt"

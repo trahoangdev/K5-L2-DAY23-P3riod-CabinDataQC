@@ -1,0 +1,2 @@
+ma_phat_hien,phan,doi_tuong,vi_tri,bang_chung,ket_qua,trang_thai,nguoi_tiep_nhan,ghi_chu
+NGOAI-001,dms,cab_1003,230-277,frames.csv: eye=closed 48 frame; events.csv: eyes_closed duy nhat 60-104; ket-qua/issue/xem_cab_1003_f250.png,thieu su kien eyes_closed theo doi chieu bang,da_doi_chieu_bang; cho_xem_video,Duong Quoc Anh - TODO-3,"Phat hien ngoai co, khong phai co cua script hien tai; chua uoc luong ty le loi lot"
