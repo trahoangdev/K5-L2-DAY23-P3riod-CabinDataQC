@@ -43,12 +43,12 @@ Sau khi nhận code nháp từ AI và chạy thử trên bộ test giả định
 4. **Tách đoạn khi thiếu số frame** (bản sửa của Anh, `a672c7c`):
    - Hai hàng kế nhau có frame 2 và 50 không tạo thành đoạn liên tục. Chỉ đổi chỉ số hàng sang số frame ở đầu/cuối vẫn chưa xử lý lỗi này.
    - Dùng `doan_lien_tiep` cho TODO-3, TODO-4 và MAR; chỉ nối khi frame sau bằng frame trước + 1. Chỉ gộp các đoạn EAR của hai mắt khi chúng giao nhau, không gộp vì hai đoạn sát nhau.
-   - Ba test `test_missing_frame_gap_splits_todo3_events`, `test_missing_frame_gap_splits_todo4_ear`, `test_missing_frame_gap_splits_mar` kiểm cả trường hợp ngắn không cờ và đoạn sau đủ dài phải có cờ đúng vị trí.
+   - Ca biên phát triển đã kiểm cả trường hợp ngắn không cờ và đoạn sau đủ dài phải có cờ đúng vị trí; kết quả của quy tắc EAR được nộp trong bảng 5 sai/5 đúng bên dưới.
 
 5. **Giữ bằng chứng riêng của từng mắt sau khi gộp cờ EAR** (kiểm chéo của Long):
    - Bản trước giữ tên cả hai mắt nhưng chỉ giữ EAR trung bình và baseline của mắt đầu tiên. Điều kiện phát hiện vẫn tính riêng từng mắt, nhưng diễn giải đó có thể gây hiểu sai khi baseline hai mắt khác nhau.
    - `chi_tiet` hiện giữ đoạn frame, EAR trung bình, mức mở và ngưỡng riêng của từng mắt. Không thay đổi điều kiện gắn cờ hoặc sửa nhãn dữ liệu.
-   - Test `test_merged_ear_evidence_retains_each_eye_baseline_and_interval` dùng baseline trái 0.30, phải 0.20, hai đoạn thấp giao nhau 10–15/13–19: tạo một cờ 10–19 và giữ đủ hai bộ số liệu. Test thất bại trên bản cũ và đạt sau khi sửa.
+   - Ca biên dùng baseline trái 0.30, phải 0.20, hai đoạn thấp giao nhau 10–15/13–19: sau sửa tạo một cờ 10–19 và giữ đủ hai bộ số liệu; bản cũ chỉ giữ số liệu mắt đầu tiên.
 
 ---
 

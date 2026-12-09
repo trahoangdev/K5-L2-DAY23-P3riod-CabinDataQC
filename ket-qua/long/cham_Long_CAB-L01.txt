@@ -1,5 +1,0 @@
-CHỈ phạm vi Long: 3 lỗi bắt buộc + 2 lỗi vị trí; không phải điểm cả nhóm.
-Cờ: 5; trúng riêng biệt: 5; trùng: 0; cờ nhầm: 0
-bat_buoc: precision 100.0%, recall 100.0% (3/3)
-diem_cong: precision 100.0%, recall 100.0% (2/2)
-Đáp án phạm vi Long: CAB-L01-002, CAB-L01-004, CAB-L01-007, CAB-L01-008, CAB-L01-011
