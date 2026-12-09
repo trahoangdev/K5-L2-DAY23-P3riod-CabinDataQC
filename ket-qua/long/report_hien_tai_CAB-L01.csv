@@ -27,7 +27,7 @@ dms,cab_9001,156-213,su_kien_vs_frame,cao,DMS,dòng 2: yawn chỉ có 0/58 frame
 dms,cab_9004,120-159,su_kien_vs_frame,cao,DMS,dòng 7: eyes_closed có 18/40 frame eye=open
 dms,cab_9001,56-113,frame_thieu_su_kien,cao,DMS,mouth=yawn liên tục 58 frame thiếu sự kiện yawn
 dms,cab_9002,80-123,frame_thieu_su_kien,cao,DMS,eye=closed liên tục 44 frame thiếu sự kiện eyes_closed
-dms,cab_9004,142-159,ear_vs_nhan,cao,DMS × Bài 3,mattrai+matphai: eye=open nhưng EAR TB 0.056 < 45% mức mở 0.300
+dms,cab_9004,142-159,ear_vs_nhan,cao,DMS × Bài 3,"mattrai+matphai: eye=open; mattrai (142-159): EAR TB 0.056, mức mở 0.300, ngưỡng 0.135; matphai (142-159): EAR TB 0.055, mức mở 0.306, ngưỡng 0.137"
 dms,cab_9002,160-190,dao_trai_phai,cao,Bài 3,group=F1: x(mattrai) >= x(matphai); x(longmaytrai) >= x(longmayphai); trái/phải theo ẢNH
 dms,cab_9003,300-310,occ_va_out,cao,Bài 3,group=F1: Point ID [33] vừa Occluded vừa Outside
 dms,cab_9003,40-49,trung_point_id,cao,Bài 3,group=F1: Point ID lặp [20]

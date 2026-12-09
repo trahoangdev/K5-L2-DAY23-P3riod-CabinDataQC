@@ -1,0 +1,22 @@
+{
+  "CAB-B01": {
+    "rows": 71,
+    "flag_identity_changes": 0,
+    "ear_detail_updates": 2,
+    "details_only": true,
+    "updated_reports": [
+      "ket-qua/report_CAB-B01.csv",
+      "ket-qua/long/report_hien_tai_CAB-B01.csv"
+    ]
+  },
+  "CAB-L01": {
+    "rows": 46,
+    "flag_identity_changes": 0,
+    "ear_detail_updates": 1,
+    "details_only": true,
+    "updated_reports": [
+      "ket-qua/long/t23/report_CAB-L01.csv",
+      "ket-qua/long/report_hien_tai_CAB-L01.csv"
+    ]
+  }
+}

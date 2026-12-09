@@ -1,3 +1,3 @@
 phan,doi_tuong,vi_tri,trang_thai,ghi_chu
-dms,cab_1001,0-59,de_xuat_thay_the;chua_duoc_nhom_chap_nhan;cho_kiem_tay,"Đoạn frame không có cờ, nhưng clip vẫn có cờ ở đoạn khác; không tính là clip DMS ngoài cờ theo DoD gốc"
-dms,cab_1002,270-329,de_xuat_thay_the;chua_duoc_nhom_chap_nhan;cho_kiem_tay,"Đoạn frame không có cờ, nhưng clip vẫn có cờ ở đoạn khác; không tính là clip DMS ngoài cờ theo DoD gốc"
+dms,cab_1001,0-59,da_xem_theo_nguoi_dung;cho_Coach_nghiem_thu;chua_dat_DoD_goc,"Người dùng báo đã xem hai đoạn; chưa có kết luận chi tiết/người xác nhận trong repo. Không tương đương clip hoàn toàn ngoài cờ, không dùng để đánh dấu T22 đạt."
+dms,cab_1002,270-329,da_xem_theo_nguoi_dung;cho_Coach_nghiem_thu;chua_dat_DoD_goc,"Người dùng báo đã xem hai đoạn; chưa có kết luận chi tiết/người xác nhận trong repo. Không tương đương clip hoàn toàn ngoài cờ, không dùng để đánh dấu T22 đạt."

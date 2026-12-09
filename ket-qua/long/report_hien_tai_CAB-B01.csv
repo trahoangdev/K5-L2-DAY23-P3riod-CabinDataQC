@@ -37,8 +37,8 @@ dms,cab_1007,156-185,chong_lan,cao,DMS,eyes_closed: dòng 9 (150-185) chồng d�
 dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,mouth=yawn liên tục 63 frame thiếu sự kiện yawn
 dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,eye=closed liên tục 48 frame thiếu sự kiện eyes_closed
 dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,cột gaze có giá trị ngoài GIA_TRI
-dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,mattrai: eye=open nhưng EAR TB 0.040 < 45% mức mở 0.210
-dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,mattrai+matphai: eye=open nhưng EAR TB 0.053 < 45% mức mở 0.298
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,"mattrai: eye=open; mattrai (154-171): EAR TB 0.040, mức mở 0.210, ngưỡng 0.094"
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,"mattrai+matphai: eye=open; mattrai (92-109): EAR TB 0.053, mức mở 0.298, ngưỡng 0.134; matphai (92-109): EAR TB 0.063, mức mở 0.303, ngưỡng 0.136"
 dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,group=F1: x(mattrai) >= x(matphai); x(longmaytrai) >= x(longmayphai); trái/phải theo ẢNH
 dms,cab_1005,200-209,trung_point_id,cao,Bài 3,group=F1: Point ID lặp [20]
 dms,cab_1006,220-230,occ_va_out,cao,Bài 3,group=F1: Point ID [27] vừa Occluded vừa Outside
