@@ -42,6 +42,11 @@ test_report_comparison_ignores_order_and_preserves_counts_and_evidence (test_qc.
 test_thresholds_are_closed_at_lower_bound (test_qc.GradingTest.test_thresholds_are_closed_at_lower_bound) ... ok
 test_ffmpeg_no_output_is_an_error (test_qc.StudentToolsTest.test_ffmpeg_no_output_is_an_error) ... ok
 test_missing_age_can_be_reported_alongside_duplicate_seat (test_qc.StudentToolsTest.test_missing_age_can_be_reported_alongside_duplicate_seat) ... ok
+test_closed_run_requires_sixteen_frames (test_review_dms.DmsReviewTest.test_closed_run_requires_sixteen_frames) ... ok
+test_ear_exact_threshold_and_missing_baseline_are_valid (test_review_dms.DmsReviewTest.test_ear_exact_threshold_and_missing_baseline_are_valid) ... ok
+test_event_half_coverage_is_inclusive_for_yawn_and_phone (test_review_dms.DmsReviewTest.test_event_half_coverage_is_inclusive_for_yawn_and_phone) ... ok
+test_mar_requires_ten_frames_and_includes_threshold (test_review_dms.DmsReviewTest.test_mar_requires_ten_frames_and_includes_threshold) ... ok
+test_merged_ear_evidence_retains_each_eye_baseline_and_interval (test_review_dms.DmsReviewTest.test_merged_ear_evidence_retains_each_eye_baseline_and_interval) ... ok
 test_accepts_empty_position_for_clip_level_dms_warning (test_soat_issue.IssueListTest.test_accepts_empty_position_for_clip_level_dms_warning) ... ok
 test_accepts_representative_dms_frame_inside_report_range (test_soat_issue.IssueListTest.test_accepts_representative_dms_frame_inside_report_range) ... ok
 test_accepts_valid_review_and_annotation_order (test_soat_issue.IssueListTest.test_accepts_valid_review_and_annotation_order) ... ok
@@ -52,6 +57,6 @@ test_rejects_partial_annotation_coverage (test_soat_issue.IssueListTest.test_rej
 test_rejects_pending_review_and_missing_high_oms (test_soat_issue.IssueListTest.test_rejects_pending_review_and_missing_high_oms) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 3.408s
+Ran 57 tests in 3.662s
 
 OK

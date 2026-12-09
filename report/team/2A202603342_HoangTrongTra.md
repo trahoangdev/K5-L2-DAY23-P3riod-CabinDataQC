@@ -7,6 +7,10 @@
 - Nhánh thực hiện: `feat/tra-hoso`
 - Người kiểm chéo: Hoàng Quốc Chung — đã kiểm chéo phần hồ sơ và tái tạo bản tích hợp cd2422d, theo phản hồi Chung do Trà cung cấp
 
+## Cập nhật nhận review Long
+
+Đã nhận ed631ef và bản sửa ddf5b2e: Long review sự kiện/EAR/MAR và prompt AI của Anh, sửa bằng chứng cờ EAR theo từng mắt, thêm năm test biên. Bản tích hợp chạy lại 57/57 test đạt, CAB-L01 bắt buộc 100%/100%, CAB-B01 vẫn 71 cờ; giữ đủ 58 issue và các xác nhận Chung/Anh. Chỉ mô tả EAR thay đổi; không đổi đầu vào. Giới hạn T22 và việc cả nhóm chốt/nộp LMS vẫn cần hoàn tất.
+
 ## Cập nhật sau tích hợp — 2026-12-09
 
 Chung xác nhận đạt TODO-1/2, danh tính nâng cao, TEAM và cả 29 issue hồ sơ I-001…029 sau đối chiếu trực tiếp bảng gốc; đã tái tạo độc lập 52 test, report 71 cờ khớp (0, 0), validator 58 issue đạt. Chung cũng rà Ô 4 và nhất trí Hold. Ghi nhận này không thay review các phần còn lại hoặc xác nhận đã nộp LMS.

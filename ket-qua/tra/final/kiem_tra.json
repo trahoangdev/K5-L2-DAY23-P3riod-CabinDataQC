@@ -2,8 +2,8 @@
   "ngay": "2026-12-09 GMT+7",
   "nen_tich_hop": "ae5c10bb22eec392e0a676bba0b0d232950b90f6",
   "tests": {
-    "ran": 52,
-    "passed": 52,
+    "ran": 57,
+    "passed": 57,
     "log": "tests.txt"
   },
   "report_CAB_B01": {
@@ -18,7 +18,19 @@
       "dms": 15,
       "oms": 10
     },
-    "regenerated_matches_all_columns_and_multiplicity": true
+    "regenerated_matches_all_columns_and_multiplicity": true,
+    "ear_details_updated_since_e954719": [
+      {
+        "quy_tac": "ear_vs_nhan",
+        "doi_tuong": "cab_1003",
+        "vi_tri": "154-171"
+      },
+      {
+        "quy_tac": "ear_vs_nhan",
+        "doi_tuong": "cab_1004",
+        "vi_tri": "92-109"
+      }
+    ]
   },
   "issues": {
     "rows": 58,
@@ -28,12 +40,13 @@
     },
     "four_source_regeneration_matches_all_11_columns": true,
     "stable_mapping_matches": true,
-    "unreviewed_report_flags": 13,
-    "unreviewed_by_part": {
+    "validator_exit_code": 0,
+    "all_58_rows_unchanged_since_e954719": true,
+    "flags_without_issue_rows": 13,
+    "flags_without_issue_rows_by_part": {
       "dms": 9,
       "oms": 4
-    },
-    "validator_exit_code": 0
+    }
   },
   "supplemental_evidence": {
     "png_files_verified": 10,
@@ -52,8 +65,11 @@
   },
   "input_changes_vs_origin_main": [],
   "limitations": [
-    "AI-assisted review of simulated diagrams; not member sign-off",
+    "Original AI-assisted review retained; Quoc Anh human cross-review and Chung metadata/Ô4 review recorded from feedback supplied by Tra",
     "All eight DMS clips have flags; two unflagged segments do not satisfy whole-clip DoD",
     "No CAB-B01 answer key; no whole-batch precision/recall claim"
-  ]
+  ],
+  "nhanh_tra_truoc_tich_hop": "e954719315df38e668eba458124fd62a63173bfa",
+  "cap_nhat_nhanh_Long": "ed631ef139162c991b538d6f68d463568b3b0c85",
+  "snapshot_long_review_issue_count": 51
 }

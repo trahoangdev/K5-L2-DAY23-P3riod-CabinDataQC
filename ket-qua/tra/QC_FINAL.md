@@ -6,6 +6,10 @@ Trà tiến hành kiểm các phần còn lại. Đối chiếu trực quan **s�
 
 Theo phản hồi Dương Quốc Anh do Trà cung cấp: đã kiểm chéo đạt T10/T16, bảng 58 issue, tự mở đủ bảy crop Bài 3 và đối chiếu CSV, xác nhận 6 lỗi thật/1 hợp lệ. I-056 chỉ sửa frame 180, frame 181 trở lại bình thường; I-057 ngửa đầu hợp lệ. Quốc Anh cũng tự mở năm ảnh OMS 1/7/16/29/40 và hai contact sheet DMS cab_1001:0–59, cab_1002:270–329, xác nhận 0 lỗi bổ sung trong phạm vi mẫu, đồng ý cách ghi giới hạn T22 và Hold. Phản hồi không thay thế điều kiện clip hoàn toàn ngoài cờ hoặc nghiệm thu từ Coach. Phương pháp của lượt kiểm ban đầu và bằng chứng dưới đây được giữ để truy vết.
 
+## Nhận review DMS của Long
+
+Đã tích hợp nhánh Long ed631ef (bản sửa code ddf5b2e) với các xác nhận trên nhánh Trà e954719. Long đã bàn giao review sự kiện/EAR/MAR và prompt AI của Anh, bổ sung năm test biên. Bản sửa giữ bằng chứng riêng của từng mắt trong cờ EAR gộp: đoạn, EAR trung bình, baseline, ngưỡng. Chỉ mô tả EAR thay đổi, không đổi điều kiện phát hiện hoặc số/vị trí cờ. Trạng thái 51 issue/chờ kiểm trong `ket-qua/long/review/` là snapshot nhánh Long trước khi nhận kiểm chéo; bản hiện tại giữ 58 issue và các xác nhận Chung/Anh.
+
 ## Bảy cờ Bài 3
 
 | Mã mới / gốc | Đối tượng; frame mở | Kết luận và hành động |
@@ -30,9 +34,9 @@ Năm ảnh OMS 1/7/16/29/40 được lấy cách đều trên danh sách 22 ản
 
 ## Kiểm tra tái tạo
 
-Nền code tích hợp `ae5c10bb22eec392e0a676bba0b0d232950b90f6`. Không thay logic checker; chỉ thêm bảo vệ bảng quyết định trong script xuất bằng chứng. Log ở [final](final/kiem_tra.json):
+Nền tích hợp ae5c10b; cập nhật từ nhánh Trà e954719 và nhánh Long ed631ef, có bản sửa bằng chứng EAR ddf5b2e. Logic phát hiện không đổi; script xuất bằng chứng vẫn bảo vệ bảng quyết định đã chốt. Log ở [final](final/kiem_tra.json):
 
-- `python -X utf8 -m unittest discover -s tests -v`: **52/52 đạt**.
+- `python -X utf8 -m unittest discover -s tests -v`: **57/57 đạt**.
 - Checker CAB-L01: 46 cờ; grader bắt buộc precision/recall 100%/100% (26/26), 40/40 điểm thử; phần cộng 50%/100% (5/5). Không áp dụng chỉ số này cho CAB-B01.
 - Checker CAB-B01: **71 cờ**, khớp report nộp toàn bộ bảy cột và số lần lặp dòng.
 - `python -X utf8 src/soat_issue.py`: **58 dòng đạt**, đủ 10/10 OMS cao, ảnh tồn tại trong checkout thật.

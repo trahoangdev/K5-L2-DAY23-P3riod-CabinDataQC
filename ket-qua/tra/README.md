@@ -1,4 +1,4 @@
-> Cập nhật tích hợp 2026-12-09: dùng [Ô 4](../../report/team/group_report.md) và [QC cuối](QC_FINAL.md) cho trạng thái hiện tại: 52 test, 71 cờ, 58 issue (55 lỗi thật/3 hợp lệ), quyết định Hold. Phần bên dưới là snapshot riêng phần Trà trước khi nhận code DMS/OMS; các số 15 test/34 cờ/29 issue và trạng thái chờ tích hợp không còn là số cuối. Mã TRA-HS được truy vết sang I-001…029 trong bảng đổi mã; Chung đã kiểm chéo phần hồ sơ và tái tạo độc lập bản cd2422d, theo phản hồi do Trà cung cấp.
+> Cập nhật tích hợp 2026-12-09: dùng [Ô 4](../../report/team/group_report.md) và [QC cuối](QC_FINAL.md) cho trạng thái hiện tại: 57 test, 71 cờ, 58 issue (55 lỗi thật/3 hợp lệ), quyết định Hold. Phần bên dưới là snapshot riêng phần Trà trước khi nhận code DMS/OMS; các số 15 test/34 cờ/29 issue và trạng thái chờ tích hợp không còn là số cuối. Mã TRA-HS được truy vết sang I-001…029 trong bảng đổi mã; Chung đã kiểm chéo phần hồ sơ và tái tạo độc lập bản cd2422d, theo phản hồi do Trà cung cấp.
 
 # Bàn giao phần Trà — Day 23 CabinDataQC
 

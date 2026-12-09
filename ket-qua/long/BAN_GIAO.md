@@ -1,14 +1,20 @@
 # Bàn giao phần Đỗ Tuấn Long · Day 23
 
-MSSV 2A202604066 · P3riod · K5-L2. Cập nhật tổng hợp bởi Trà/Codex ngày 2026-12-09 (GMT+7), trên nền tích hợp ae5c10b. Không thay xác nhận cá nhân Long/Anh/Chung.
+MSSV 2A202604066 · P3riod · K5-L2. Cập nhật tổng hợp bởi Trà/Codex ngày 2026-12-09 (GMT+7), trên nền tích hợp ae5c10b, nhận thêm nhánh Long ed631ef và các xác nhận trên nhánh Trà e954719. Không thay xác nhận cá nhân Long/Anh/Chung.
 
 ## Trạng thái hiện tại
 
-- 52/52 test đạt. CAB-L01: bắt buộc precision/recall 100%/100% (26/26), 40/40 điểm thử; phần cộng precision 50%, recall 100% (5/5).
+- 57/57 test đạt (52 ca cũ + 5 ca kiểm chéo mới của Long). CAB-L01: bắt buộc precision/recall 100%/100% (26/26), 40/40 điểm thử; phần cộng precision 50%, recall 100% (5/5).
 - CAB-B01: 71 cờ (hồ sơ 29, DMS 22, OMS 20), mức cao tương ứng 26/15/10.
 - Issue list: **58 dòng, 55 loi_that + 3 hop_le**, đủ 10/10 OMS cao, có ảnh/tọa độ và mã nguồn. Trạng thái 51 dòng trong log cũ của `t23/` là snapshot trước kiểm bổ sung.
-- Bảy cờ Bài 3 được AI đối chiếu ban đầu; sau đó Quốc Anh tự mở đủ bảy crop và đối chiếu CSV, kiểm chéo đạt 6 lỗi thật/1 hợp lệ theo phản hồi do Trà cung cấp. I-056 chỉ sửa frame 180, I-057 ngửa đầu hợp lệ. Quốc Anh cũng xác nhận logic T10/T16 đạt. Bản chuẩn ở `issue_bai3_da_kiem.csv`; tên cũ `issue_bai3_cho_kiem.csv` giữ tương thích và chứa cùng quyết định. Không suy diễn Long đã review phần Anh từ phản hồi này.
+- Bảy cờ Bài 3 được AI đối chiếu ban đầu; sau đó Quốc Anh tự mở đủ bảy crop và đối chiếu CSV, kiểm chéo đạt 6 lỗi thật/1 hợp lệ theo phản hồi do Trà cung cấp. I-056 chỉ sửa frame 180, I-057 ngửa đầu hợp lệ. Quốc Anh cũng xác nhận logic T10/T16 đạt. Bản chuẩn ở `issue_bai3_da_kiem.csv`; tên cũ `issue_bai3_cho_kiem.csv` giữ tương thích và chứa cùng quyết định. Phản hồi Anh được giữ riêng với kết quả review code/prompt của Long ở mục tiếp theo.
 - Ô 4 đã được tổng hợp, quyết định **Hold**; xem [báo cáo nhóm](../../report/team/group_report.md) và [QC cuối](../tra/QC_FINAL.md).
+
+## Review DMS của Anh do Long bàn giao
+
+Đã nhận `ddf5b2e` và `ed631ef` trên nhánh Long: review sự kiện/EAR/MAR, bộ EAR 5 sai/5 đúng và bổ sung năm test biên. Long sửa mô tả cờ EAR gộp hai mắt để giữ riêng khoảng frame, EAR trung bình, baseline và ngưỡng từng mắt; không đổi điều kiện phát hiện. CAB-B01 vẫn 71 cờ, chỉ `chi_tiet` của hai cờ EAR thay đổi; CAB-L01 chỉ đổi một mô tả EAR. Trà đã chạy lại 57 test, checker hai lô và validator trên bản tích hợp.
+
+`review/REVIEW.md`, `review/audit.json` và log `review/` là snapshot nhánh Long **trước** khi nhận xác nhận Chung/Anh trên nhánh Trà, vì vậy còn số 51 issue/chờ kiểm. Bản hiện tại dùng 58 issue đã xác nhận, đủ các ảnh và ghi chú kiểm chéo; không đưa chúng trở lại trạng thái chờ kiểm. Kết quả và log cuối dùng `../tra/final/`.
 
 ## Truy vết và lưu ý sửa
 
@@ -42,4 +48,4 @@ python -X utf8 src/soat_issue.py
 
 Script gộp chỉ đổi mã, không sửa kết luận. `ban_giao_long.py` tái tạo ảnh/report nhưng không ghi đè bảng đã có quyết định về chờ kiểm. Validator chấp nhận vị trí trống riêng với DMS cấp clip và vẫn buộc khớp report cấp clip; OMS/hồ sơ phải có vị trí. Log cuối ở `../tra/final/`; log `t23/` giữ lịch sử tích hợp trước kiểm bổ sung.
 
-Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T10/T16/T21 và bảng 58 issue T23 đã được Quốc Anh kiểm chéo theo phản hồi; mẫu T22 đã kiểm chéo nhưng còn giới hạn clip ngoài cờ. Chưa ghi nhận Long kiểm chéo DMS sự kiện/EAR/MAR và prompt AI của Anh. T18/T25/T27 cần nhóm chốt hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.
+Giữ nguyên dữ liệu `lo/`, `luyen/`. T13 đạt chỉ số kỹ thuật lô luyện; T10/T16/T21 và bảng 58 issue T23 đã được Quốc Anh kiểm chéo theo phản hồi; mẫu T22 đã kiểm chéo nhưng còn giới hạn clip ngoài cờ. Đã nhận phần Long review DMS sự kiện/EAR/MAR và prompt AI của Anh, kèm bản sửa/test và log trên ed631ef. T18/T25/T27 cần nhóm chốt hồ sơ cuối; Ô 5 và LMS do từng chủ tài khoản tự xác nhận/nộp. Chưa tự gửi tin hoặc cập nhật Google Sheets.

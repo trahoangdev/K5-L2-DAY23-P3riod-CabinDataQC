@@ -277,16 +277,19 @@ def todo4_dms_ear(L):
         doan_theo_mat.sort(key=lambda x: (x[0], x[1]))
         gop = []
         for f0, f1, mats, base, etb in doan_theo_mat:
+            bang_chung = (f"{mats[0]} ({f0}-{f1}): EAR TB {etb:.3f}, "
+                          f"mức mở {base:.3f}, ngưỡng {0.45 * base:.3f}")
             if gop and f0 <= gop[-1][1]:
                 gop[-1][1] = max(gop[-1][1], f1)
                 for m in mats:
                     if m not in gop[-1][2]:
                         gop[-1][2].append(m)
+                gop[-1][3].append(bang_chung)
             else:
-                gop.append([f0, f1, list(mats), base, etb])
-        for f0, f1, mats, base, etb in gop:
+                gop.append([f0, f1, list(mats), [bang_chung]])
+        for f0, f1, mats, bang_chung in gop:
             flag("dms", clip, f"{f0}-{f1}", "ear_vs_nhan", "cao", "DMS × Bài 3",
-                 f"{'+'.join(mats)}: eye=open nhưng EAR TB {etb:.3f} < 45% mức mở {base:.3f}")
+                 f"{'+'.join(mats)}: eye=open; " + "; ".join(bang_chung))
 
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):

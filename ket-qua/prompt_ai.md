@@ -2,6 +2,7 @@
 
 - **Người thực hiện**: Dương Quốc Anh (`2A202603286`) · Nhóm **P3riod** (`K5-L2`)
 - **Quy tắc áp dụng**: `ear_vs_nhan` (TODO-4 — đối chiếu EAR từng mắt với nhãn `eye=open` theo ngưỡng riêng của từng clip)
+- **Phạm vi bộ 5 sai / 5 đúng**: kiểm quy tắc EAR. MAR/kịch bản được review và thử riêng, không diễn giải bộ EAR này thành 10 ca thử MAR.
 - **Cam kết bảo mật dữ liệu**: Tuyệt đối không dán ảnh mặt, video, hay dữ liệu thật vào trợ lý AI; chỉ cung cấp schema cột và tọa độ điểm giả định (synthetic) đã giả danh hóa.
 
 ---
@@ -11,7 +12,7 @@
 1. **Dữ liệu vào**:
    - `dms/frames.csv` gồm các cột `clip, frame, eye, mouth, head, gaze, can_review` (tốc độ 30 fps; khoảng `start-end` tính cả hai đầu).
    - `dms/face_points.csv` gồm các cột `clip, frame, point_id, x, y, occluded, outside`.
-   - Đã có sẵn các hàm tiện ích trong `src/cabin_chuan.py`: `ear_mat(diem, mat)` (tính EAR mắt 8 điểm bằng 6 điểm), `runs(day_bool)` (trả về danh sách đoạn `(start, end)` liên tiếp `True`), và hàm `diem_dung_duoc(L, clip, frame)` lọc bỏ điểm `outside == "1"` hoặc thiếu tọa độ.
+   - Đã có sẵn các hàm tiện ích trong `src/cabin_chuan.py`: `ear_mat(diem, mat)` (tính EAR mắt 8 điểm bằng 6 điểm), `runs(day_bool)` (trả về danh sách đoạn `(start, end)` liên tiếp `True`), và hàm `diem_dung_duoc(L, clip, frame)` lọc bỏ điểm `outside == "1"` hoặc thiếu tọa độ. Bản hiện tại dùng `doan_lien_tiep(rows, conds)` trong `src/kiem_cabin.py` để tách đoạn theo số frame thực tế tăng đúng 1; chỉ số hàng kề nhau chưa đủ chứng minh frame liên tục.
 2. **Quy tắc (chép nguyên từ guideline Day 21 & Day 23, không để AI đoán)**:
    - Mắt trái theo ảnh (`mattrai`): điểm 14–21, khoé `(14, 18)`, 2 cặp đứng `(15, 21)` và `(17, 19)`.
    - Mắt phải theo ảnh (`matphai`): điểm 22–29, khoé `(22, 26)`, 2 cặp đứng `(23, 29)` và `(25, 27)`.
@@ -27,7 +28,7 @@
 
 ## 2. Những chỗ phải rà soát và sửa lại từ code AI viết
 
-Sau khi nhận code nháp từ AI và chạy thử trên bộ test giả định + lô luyện `CAB-L01`, nhóm đã phát hiện và sửa **3 điểm quan trọng**:
+Sau khi nhận code nháp từ AI và chạy thử trên bộ test giả định + lô luyện `CAB-L01`, nhóm đã phát hiện và sửa các điểm sau. Mục 4–5 là bổ sung trong lần kiểm chéo hiện tại:
 
 1. **Sửa lỗi cờ trùng khi cả hai mắt cùng nhắm**:
    - *Code AI ban đầu*: Lặp `for mat in ("mattrai", "matphai")` và gọi `flag(...)` độc lập cho mỗi mắt. Khi cả hai mắt cùng nhắm trong `cab_9004` (frame `142-159`) hoặc `cab_1004` (`92-109`), script sinh **2 dòng cờ trùng vị trí** (làm tăng số cờ dư thừa khi kiểm tay).
@@ -38,6 +39,16 @@ Sau khi nhận code nháp từ AI và chạy thử trên bộ test giả định
 3. **Bổ sung kiểm tra `ear_mo` rỗng**:
    - *Code AI ban đầu*: Gọi thẳng `statistics.median(ear_mo)` sẽ ném `StatisticsError` nếu một clip không có frame nào `eye=open` có đủ điểm mắt.
    - *Đã sửa*: Thêm `if not ear_mo: continue` trước khi tính trung vị.
+
+4. **Tách đoạn khi thiếu số frame** (bản sửa của Anh, `a672c7c`):
+   - Hai hàng kế nhau có frame 2 và 50 không tạo thành đoạn liên tục. Chỉ đổi chỉ số hàng sang số frame ở đầu/cuối vẫn chưa xử lý lỗi này.
+   - Dùng `doan_lien_tiep` cho TODO-3, TODO-4 và MAR; chỉ nối khi frame sau bằng frame trước + 1. Chỉ gộp các đoạn EAR của hai mắt khi chúng giao nhau, không gộp vì hai đoạn sát nhau.
+   - Ba test `test_missing_frame_gap_splits_todo3_events`, `test_missing_frame_gap_splits_todo4_ear`, `test_missing_frame_gap_splits_mar` kiểm cả trường hợp ngắn không cờ và đoạn sau đủ dài phải có cờ đúng vị trí.
+
+5. **Giữ bằng chứng riêng của từng mắt sau khi gộp cờ EAR** (kiểm chéo của Long):
+   - Bản trước giữ tên cả hai mắt nhưng chỉ giữ EAR trung bình và baseline của mắt đầu tiên. Điều kiện phát hiện vẫn tính riêng từng mắt, nhưng diễn giải đó có thể gây hiểu sai khi baseline hai mắt khác nhau.
+   - `chi_tiet` hiện giữ đoạn frame, EAR trung bình, mức mở và ngưỡng riêng của từng mắt. Không thay đổi điều kiện gắn cờ hoặc sửa nhãn dữ liệu.
+   - Test `test_merged_ear_evidence_retains_each_eye_baseline_and_interval` dùng baseline trái 0.30, phải 0.20, hai đoạn thấp giao nhau 10–15/13–19: tạo một cờ 10–19 và giữ đủ hai bộ số liệu. Test thất bại trên bản cũ và đạt sau khi sửa.
 
 ---
 

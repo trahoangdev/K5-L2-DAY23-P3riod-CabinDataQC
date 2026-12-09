@@ -5,18 +5,21 @@
     "origin/feat/chung-oms": "b3d7581800b48e56a56c5108210830ca394f99a0"
   },
   "sha256": {
-    "src/kiem_cabin.py": "a1856cc4de00a76e979764947d02ecb35ba4db61a0e3e9f82e6d518883d5dc3c",
+    "src/kiem_cabin.py": "f7c4892a2e5e0184681a8d2f75b6a399da37d6226ac75cf4e14660d315a33d00",
     "src/qc_bai3.py": "de98196900b754eec6336aca1199af5c048c0134dcb10b7a08b462f724f8eaff",
     "src/hoso_qc.py": "2fc396ed3fa7fdf611852ec57788cc03f5e446169e53eecc13eba0428f93b7e7",
     "src/gop_issue.py": "38bf40af8fe16618157d36baa12a6dfc2631eb334b016a18deb87bdd272ecba1",
     "src/soat_issue.py": "9969979ea3fb14a37aa398b4e631591ce62a2faf934c711cad1052d43465b7ad",
-    "ket-qua/report_CAB-B01.csv": "4a4275d676eae8ef95db0c422890a1bbf8c6d69359170f02646463d38a9cebc7",
+    "ket-qua/report_CAB-B01.csv": "e80784fa5211af9ce18b2f9e71b7aafd591b1b92ba8b2eb7cb63ae21f7f34dcd",
     "ket-qua/issue_list.csv": "8568f43075d09021ca1dcc3747095416b55dc96f8f3eb723582eb695c9586f4d",
     "ket-qua/chung/issue_oms_chung_original.csv": "a3ffeb23d0ae529347c37b5c57e25017ff56d06257439d34d473228b69284c91",
     "ket-qua/chung/issue_oms_chung.csv": "71869414b5047474ae20f912dc6288b2aa2d1b266f7a4f8bd0b5bf8a9c1f66a1",
     "ket-qua/anh/issue_dms_anh.csv": "3f8b473d82060677a3dd659cfc7c40dffaab487e9cd5b136754a1e01f6ef0906",
     "ket-qua/tra/issue_hoso_tra.csv": "878c40b9ffcde277cd3908b0f4e289ee85c3503d2a4d7731e9b51f497106ffad",
-    "ket-qua/long/t23/doi_ma_issue.csv": "77fe2278f7a2b093ef7a50c38da6e0c8dc87ba6c6baa19d27104e687dc09f207"
+    "ket-qua/long/t23/doi_ma_issue.csv": "77fe2278f7a2b093ef7a50c38da6e0c8dc87ba6c6baa19d27104e687dc09f207",
+    "ket-qua/prompt_ai.md": "1b743f098d5a13b5349013daa8957788455bd7d22d268d64df5a19076a68b8e9",
+    "tests/test_review_dms.py": "c07f3d82d7f48f35a69d46e6e8930a58faed6735e67423858701e66c1e58f75f",
+    "ket-qua/long/issue_bai3_cho_kiem.csv": "c3b6abf804aac1f253fe8ee11f93f06e3fb4e77d3b6a5d01a83596667e5d4eed"
   },
   "report_count": 71,
   "report_by_domain": {
@@ -79,21 +82,52 @@
     "I-OMS-13",
     "I-OMS-14"
   ],
-  "test_count": 52,
+  "test_count": 57,
   "anh_frame_gap_fix": "a672c7c",
   "regenerated_report_comparison": {
     "CAB-B01": {
       "rows": 71,
       "extra": 0,
       "missing": 0,
-      "byte_identical": true
+      "byte_identical": true,
+      "review_note": "Đã đồng bộ report theo code ddf5b2e; so với ae5c10b chỉ cập nhật chi_tiet EAR, không đổi cờ/vị trí."
     },
     "CAB-L01": {
       "rows": 46,
       "extra": 0,
       "missing": 0,
-      "byte_identical": true
+      "byte_identical": true,
+      "review_note": "Đã đồng bộ report theo code ddf5b2e; so với ae5c10b chỉ cập nhật chi_tiet EAR, không đổi cờ/vị trí."
     }
   },
-  "validator_clip_position_regression": "passed: blank DMS position matches only clip-level report flags; OMS/hoso and frame-level mismatches remain rejected"
+  "validator_clip_position_regression": "passed: blank DMS position matches only clip-level report flags; OMS/hoso and frame-level mismatches remain rejected",
+  "review_code_commit": "ddf5b2e",
+  "report_review_changes": {
+    "CAB-B01": {
+      "rows": 71,
+      "flag_identity_changes": 0,
+      "ear_detail_updates": 2,
+      "details_only": true,
+      "updated_reports": [
+        "ket-qua/report_CAB-B01.csv",
+        "ket-qua/long/report_hien_tai_CAB-B01.csv"
+      ]
+    },
+    "CAB-L01": {
+      "rows": 46,
+      "flag_identity_changes": 0,
+      "ear_detail_updates": 1,
+      "details_only": true,
+      "updated_reports": [
+        "ket-qua/long/t23/report_CAB-L01.csv",
+        "ket-qua/long/report_hien_tai_CAB-L01.csv"
+      ]
+    }
+  },
+  "t21_manual_confirmation_received": false,
+  "t22_accepted": false,
+  "coach_approval_received": false,
+  "t22_dms_segments_viewed_reported_by_user": 2,
+  "t22_oms_manual_confirmation_received": false,
+  "communication": "Người dùng tự gửi; chưa gửi tin qua công cụ"
 }
