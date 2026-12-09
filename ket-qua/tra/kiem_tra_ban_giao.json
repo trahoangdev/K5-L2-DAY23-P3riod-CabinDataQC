@@ -1,0 +1,30 @@
+{
+  "report_reproduced_byte_for_byte": true,
+  "report_sha256": "aef7953dcb651d2e0688481077c7cedcd30e3821eaaa409f1e4c70d2a67da8e2",
+  "source_sha256": {
+    "src/cabin_chuan.py": "9af7ffc8af0be9487b952ff454519e46551df4576305c15bebcf64345756df83",
+    "src/cham_report.py": "21d44998bd3e37c41d5cfc46710d6105964da8493a8883709e8279b39f089a17",
+    "src/hoso_qc.py": "8683158cccf16bcff802c5376eb8d050c2bf3ff040829b22f77c77edfcf2f466",
+    "src/kiem_cabin.py": "da8c7912c559203bcd3747f3e69b1860b91361510bddc99f32e73dd6f04f9af7",
+    "src/xem.py": "493a76189b9317935cad44ba34e76bd59a560cdd5591f57a52c62747d6cd69b6"
+  },
+  "input_git_changes": "",
+  "report_flags_by_part": {
+    "hoso": 29,
+    "dms": 2,
+    "oms": 3
+  },
+  "hoso_issues_confirmed": 29,
+  "hoso_required_matched": 11,
+  "hoso_required_total": 11,
+  "hoso_false_positives": 0,
+  "pending_oms_high_confirmation": 3,
+  "pending_team_todos": [
+    "TODO-3",
+    "TODO-4",
+    "TODO-5",
+    "TODO-6",
+    "TODO-7"
+  ],
+  "ready_for_final_team_submission": false
+}
