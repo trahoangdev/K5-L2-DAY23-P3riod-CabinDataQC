@@ -17,4 +17,4 @@ Trên CAB-L01: bắt các lỗi sự kiện/EAR đúng và không cờ nhầm k�
 
 ## Điều rút ra
 
-**I-030** là cờ đúng nhưng sửa khác chỗ: eye=open đúng, lóa kính làm sập landmark mắt trái. Giữ nhãn eye và sửa điểm; không đổi mù eye thành closed. MAR không tính được khi môi Outside/thiếu điểm và có thể lọt hành vi ngoài ngưỡng, nên cần mẫu đối chứng và kiểm tay. Không suy ra chất lượng toàn lô từ mẫu có chủ đích. Chủ báo cáo tự rà nội dung và nộp Ô 5/URL riêng trên LMS.
+**I-030** là cờ đúng nhưng sửa khác chỗ: eye=open đúng, lóa kính làm sập landmark mắt trái. Giữ nhãn eye và sửa điểm; không đổi mù eye thành closed. MAR không tính được khi môi Outside/thiếu điểm và có thể lọt hành vi ngoài ngưỡng, nên cần mẫu đối chứng và kiểm tay. Không suy ra chất lượng toàn lô từ mẫu có chủ đích. [Ô 5 của Anh](../../local/tu_cham_2A202603286.csv) đã được tích hợp lên fork theo hướng dẫn mới của Coach do Trà cung cấp; chủ báo cáo tự rà nội dung và tự nộp URL fork public trên LMS.

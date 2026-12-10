@@ -19,4 +19,4 @@ Mở 18 ảnh OMS có cờ trên CAB-B01, xác nhận **10/10 OMS cao**. Mười
 
 `ghe_tre_khong_tre` có năm cờ: bốn ghế trống hợp lệ ở ảnh 10/18/37/39 và một lỗi sót trẻ thật ở ảnh 36, **I-048**. Script chỉ đọc JSON/CSV, không nhìn pixel nên giữ mức thap, xem ảnh rồi mới quyết định. Không xóa cờ chỉ vì thường báo nhầm; I-048 cần bổ sung person child/can_review/pose.
 
-Ô 5 đã được Chung thông báo hoàn thiện trên máy riêng, chưa có xác nhận nộp LMS. Chủ báo cáo tự rà nội dung và nộp riêng Ô 5/URL fork; không đưa Ô 5 vào Git.
+[Ô 5 của Chung](../../local/tu_cham_2A202604039.csv) đã được nhận từ nhánh thành viên và tích hợp lên fork theo hướng dẫn mới của Coach do Trà cung cấp. Chủ báo cáo tự rà nội dung và tự nộp URL fork public trên LMS; chưa ghi nhận xác nhận đã nộp LMS.

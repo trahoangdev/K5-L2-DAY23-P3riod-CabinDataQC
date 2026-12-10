@@ -4,6 +4,8 @@
 - Level/lớp: K5-L2
 - URL fork public: https://github.com/trahoangdev/K5-L2-DAY23-P3riod-CabinDataQC
 
+Hướng dẫn nộp cập nhật theo phản hồi Coach do Trà cung cấp: đưa CSV Ô 5 lên fork trong `local/tu_cham_<MSSV>.csv`; mỗi thành viên tự nộp URL fork public trên LMS. Hướng dẫn này thay phần nộp Ô 5 riêng trên LMS trong tài liệu phát hành. Bản chốt đã có đủ 4 CSV Ô 5; việc nộp URL trên LMS do từng chủ tài khoản thực hiện.
+
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
 | 2A202603342 | Hoàng Trọng Trà | Lead · Hồ sơ (`TODO-1`, `TODO-2`, `(+)` Danh tính nâng cao), tích hợp `src/kiem_cabin.py`, xác nhận cờ `hoso`, xuất `report_CAB-B01.csv` & soát fork | Hoàng Quốc Chung |

@@ -21,4 +21,4 @@ Review sự kiện/EAR/MAR và [prompt AI](../../ket-qua/prompt_ai.md) của Anh
 
 Điểm ngoài hộp chưa cho biết sai hộp hay sai điểm; phải mở ảnh trước khi sửa. I-057 vi phạm thứ tự dọc nhưng do ngửa đầu hợp lệ; không ép điểm theo mặt nhìn thẳng. Outside do khẩu trang khác với thiếu hẳn dòng skeleton. Cần so cùng ID Visible để tránh nhầm thay đổi tập điểm với chuyển động thật.
 
-Giữ nguyên lo/ và luyen/. Chủ báo cáo tự xác nhận nội dung, tự chấm Ô 5 và nộp riêng Ô 5/URL lên LMS; không commit Ô 5 lên Git.
+Giữ nguyên lo/ và luyen/. [Ô 5 của Long](../../local/tu_cham_2A202604066.csv) đã được nhận từ nhánh thành viên và tích hợp lên fork theo hướng dẫn mới của Coach do Trà cung cấp. Chủ báo cáo tự xác nhận nội dung và tự nộp URL fork public trên LMS.

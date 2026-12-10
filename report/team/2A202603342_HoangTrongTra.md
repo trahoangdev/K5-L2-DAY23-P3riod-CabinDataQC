@@ -20,4 +20,4 @@ Tích hợp DMS/OMS của các bạn và review Long về bằng chứng EAR t�
 
 Chỉ tìm chữ GPS gây cờ nhầm với GPS tắt và bỏ lọt tọa độ không có chữ GPS. Cần kiểm cấu trúc, miền giá trị và bảng gốc. Một phiếu bị rút có thể liên quan nhiều clip: phải đề xuất xử lý toàn bộ clip ảnh hưởng nhưng không diễn giải mỗi cờ thành một nguyên nhân độc lập.
 
-Lượt đối chiếu sơ đồ bổ sung có AI hỗ trợ được giữ minh bạch trong Ô 4/issue; Quốc Anh đã tự mở kiểm chéo sau đó. Trà xác nhận Coach đã chấp thuận hai đoạn DMS làm mẫu thay thế T22; không coi hai đoạn là hai clip không cờ. Ô 5 tự chấm và việc nộp URL/Ô 5 trên LMS do chủ tài khoản xác nhận, không commit lên Git.
+Lượt đối chiếu sơ đồ bổ sung có AI hỗ trợ được giữ minh bạch trong Ô 4/issue; Quốc Anh đã tự mở kiểm chéo sau đó. Trà xác nhận Coach đã chấp thuận hai đoạn DMS làm mẫu thay thế T22; không coi hai đoạn là hai clip không cờ. [Ô 5 của Trà](../../local/tu_cham_2A202603342.csv) đã được đưa lên fork theo hướng dẫn mới của Coach do Trà cung cấp; chủ tài khoản tự nộp URL fork public trên LMS.
